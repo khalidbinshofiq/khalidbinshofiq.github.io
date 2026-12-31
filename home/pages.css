@@ -1,0 +1,18 @@
+/* Shared look for the research, work and studio pages, so they match the homepage.
+   Loaded after each page's own styles: it only sets colours and corners, plus two layout fixes. */
+:root{
+  --bg: #eaf1ee; --text: #10272c; --muted: #465c62; --text-soft: #465c62; --text-faint: #5b7076;
+  --border: #ccd9d6; --surface-2: #f5f9f7; --surface-3: #e6efec; --surface-soft: #f5f9f7; --surface-hover: #e6efec;
+  --accent: #0c6172; --accent-dark: #0a4a57; --accent-strong: #0a4a57; --accent-soft: #dfecec; --green: #2c7a63;
+  --radius: 10px; --radius-lg: 10px; --radius-md: 8px; --radius-sm: 6px;
+}
+html[data-theme="dark"]{
+  --bg: #0d1a1d; --surface: #162c31; --text: #edf4f2; --muted: #aabfc0; --text-soft: #aabfc0; --text-faint: #93abad;
+  --border: #2b444a; --surface-2: #1b343a; --surface-3: #213d44; --surface-soft: #1b343a; --surface-hover: #213d44;
+  --accent: #6cc4d3; --accent-dark: #93d8e3; --accent-strong: #93d8e3; --accent-soft: #15414a; --green: #72c3a9;
+}
+/* Four cards beside a map get too narrow for readable text */
+.two-col .four-cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media(max-width: 480px){ .two-col .four-cards{ grid-template-columns: minmax(0, 1fr); } }
+/* Shown in place of a picture whose file is not on the site yet */
+.not-yet{ padding: 48px 20px; color: var(--text-soft); font-size: 18px; text-align: center; }
