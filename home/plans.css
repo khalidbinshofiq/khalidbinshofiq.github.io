@@ -1,0 +1,20 @@
+.plan{ display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; margin-top: 10px; }
+.plan-side{ display: grid; gap: 22px; }
+.plan-side p{ font-size: 17px; } .plan-side .note{ margin-top: 6px; font-size: 15px; }
+.plan-side h4{ margin-bottom: 12px; }
+.plan-side blockquote{ margin: 0; padding-left: 18px; border-left: 3px solid var(--sea); font-size: 17px; font-style: italic; }
+.plan-map{ display: block; width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; }
+.plan-map img{ width: 100%; height: auto; max-height: 720px; object-fit: contain; }
+.plan-picks .segment button{ font-size: 15px; padding-inline: 6px; }
+.union-pick{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.union-list button{ display: grid; grid-template-columns: 9em minmax(0, 1fr) 3.4em; gap: 14px; align-items: center; width: 100%; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 4px; background: none; text-align: left; font-size: 16px; }
+.union-list button:hover{ background: var(--tint); }
+.union-list [aria-pressed="true"]{ background: var(--pale); color: var(--pale-ink); font-weight: 700; }
+.union-bar i{ display: block; height: 16px; border-radius: 0 4px 4px 0; background: #c98a3d; }
+.union-card{ display: grid; gap: 18px; padding: clamp(20px, 2.6vw, 34px); border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.union-card li{ margin-top: 8px; padding-left: 16px; border-left: 3px solid var(--sea); font-size: 17px; line-height: 1.35; }
+.goals{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.goals div{ padding: 24px 26px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.goals li{ margin-top: 10px; font-size: 16px; line-height: 1.35; }
+@media(max-width: 900px){ .plan, .union-pick, .goals{ grid-template-columns: minmax(0, 1fr); } .plan-map{ padding: 6px; } .plan-picks .segment{ flex-wrap: wrap; gap: 8px; } .plan-picks .segment button{ flex: 1 1 30%; border: 1.5px solid var(--teal); } .union-list button{ grid-template-columns: 8em minmax(0, 1fr) 3.2em; } }
+.plans-home{ margin-bottom: clamp(56px, 7vw, 96px); padding-bottom: clamp(48px, 6vw, 84px); border-bottom: 1px solid var(--line); } .plans-home .head{ margin-bottom: 24px; } .plans-home .head h3{ font-size: clamp(22px, 2.2vw, 28px); }

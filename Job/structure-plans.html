@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transport plans for three upazilas | Khalid-Bin-Shofiq</title>
+  <meta name="description" content="Transport chapters of the draft structure plans of Kaliganj, Fakirhat and Dumki upazilas: maps, survey findings and proposed priorities for every union.">
+  <script>try{const t=localStorage.getItem("portfolio-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../fonts/times.css">
+  <link rel="stylesheet" href="../home/home.css">
+  <link rel="stylesheet" href="../research/study.css">
+  <link rel="stylesheet" href="../home/plans.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../index.html#professional-experience">← Khalid-Bin-Shofiq</a>
+      <nav id="nav" aria-label="On this page"><a href="#maps">Maps</a><a href="#unions">Unions</a><a href="#people">Survey findings</a><a href="#strategy">Strategy</a></nav>
+      <div class="bar-actions"><button type="button" id="themeToggle">Dark</button></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="study-hero">
+      <div class="wrap">
+        <h1>Transport plans for three upazilas: Kaliganj, Fakirhat and Dumki</h1>
+        <p class="study-lead">Transport chapters of the draft structure plans, with the surveys behind them. They show where roads fail, where people cross water on bamboo, and what each union needs first.</p>
+        <div class="figures"><div><strong>3,273 km</strong><span>of roads and paths surveyed</span></div><div><strong>25</strong><span>unions, each with its own priorities</span></div><div><strong>931</strong><span>bamboo bridges among 3,064 crossings</span></div><div><strong>12</strong><span>strategies under four objectives in each plan</span></div></div>
+      </div>
+    </section>
+    <section class="band" id="maps">
+      <div class="wrap">
+        <header class="head"><h2>Explore the maps</h2><p>Choose an upazila, then a map. Select the map to enlarge it.</p></header>
+        <div data-plans="full"></div>
+      </div>
+    </section>
+    <section class="band" id="unions">
+      <div class="wrap">
+        <header class="head"><h2>What each union needs</h2><p>This list follows the upazila chosen above.</p></header>
+        <div class="union-pick" id="planUnions"></div>
+      </div>
+    </section>
+    <section class="band" id="people">
+      <div class="wrap">
+        <header class="head"><h2>What the surveys found</h2><p>Answers from parking users, pedestrians and public transport passengers. They were interviewed at selected places, so the shares describe those places and not every resident.</p></header>
+        <div class="table"><table aria-label="Survey findings in the three upazilas"><thead><tr><th scope="col">Finding</th><th scope="col">Kaliganj</th><th scope="col">Fakirhat</th><th scope="col">Dumki</th></tr></thead><tbody><tr><th scope="row">Say they have no designated parking</th><td>98.7%</td><td>94%</td><td>97.5%</td></tr><tr><th scope="row">Support zebra crossings</th><td>63.3%</td><td>63%</td><td>90.4%</td></tr><tr><th scope="row">Consider footpaths necessary</th><td>57.9%</td><td>52%</td><td>83.8%</td></tr><tr><th scope="row">Have difficulty crossing roads</th><td>44.6%</td><td>21%</td><td>52.0%</td></tr><tr><th scope="row">Walk to their first vehicle</th><td>50.7%</td><td>51.6%</td><td>62.3%</td></tr><tr><th scope="row">Average people in a large bus</th><td>24.8</td><td>39.1</td><td>35.0</td></tr><tr><th scope="row">Busiest pair of unions</th><td>Mathureshpur and Kushlia</td><td>Lakhpur and Fakirhat</td><td>Lebukhali and Sreerampur</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section class="band" id="strategy">
+      <div class="wrap">
+        <header class="head"><h2>The shared strategy</h2><p>All three plans follow the same four objectives and adapt the actions to the place.</p></header>
+        <div class="goals"><div><h3>Climate and drainage</h3><ul><li>Protect natural drainage, khals and river margins in transport planning</li><li>Build roads, bridges and drainage that stay open in every season</li></ul></div><div><h3>Joined-up services</h3><ul><li>Connect road, water and rail where each upazila has them</li><li>Improve waterways and freight links for fisheries, farming and local trade</li><li>Organise affordable, inclusive public transport and para-transit</li></ul></div><div><h3>Access for every union</h3><ul><li>Strengthen the core roads between unions</li><li>Improve rural feeder roads and repair the worst ones first</li><li>Protect regional links and plan land use with the network</li></ul></div><div><h3>Safety and management</h3><ul><li>Manage traffic at busy junctions and markets</li><li>Provide parking, stands and loading spaces</li><li>Make walking and road crossings safer</li><li>Set up joint maintenance and yearly monitoring</li></ul></div></div>
+        <div class="inference"><h4>Status</h4><p>These are draft plans. The routes and works are proposals and not approved projects, and alignments, costs and dates still need to be confirmed.</p></div>
+      </div>
+    </section>
+  </main>
+  <dialog class="viewer" id="planViewer"><div class="viewer-head"><h2></h2><div class="viewer-actions"><button class="button primary" type="button">Close</button></div></div><div class="viewer-body"></div></dialog>
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer-head"><h2 id="viewerTitle"></h2><div class="viewer-actions"><button class="button" type="button" id="viewerPrev">Previous</button><button class="button" type="button" id="viewerNext">Next</button><button class="button primary" type="button" id="viewerClose">Close</button></div></div>
+    <div class="viewer-body" id="viewerBody"></div>
+  </dialog>
+
+  <script src="../home/plans.js"></script>
+  <script src="../research/study.js"></script>
+</body>
+</html>

@@ -8,6 +8,7 @@
   <script>try{const t=localStorage.getItem("portfolio-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="fonts/times.css">
   <link rel="stylesheet" href="home/home.css">
+  <link rel="stylesheet" href="home/plans.css">
 </head>
 <body>
   <a class="skip" href="#current-research">Skip to the research</a>
@@ -169,6 +170,10 @@
           <h2>Professional experience</h2>
           <p>Assistant Urban Planner at Sheltech Consultants (Pvt.) Ltd., working on GIS, remote sensing, spatial databases, transport studies and master plans.</p>
         </header>
+        <article class="plans-home" id="structure-plans">
+          <div class="head"><h3>Transport plans for Kaliganj, Fakirhat and Dumki</h3><p>Transport chapters of three draft structure plans, built on road, traffic and household surveys. Choose an upazila and a map.</p></div>
+          <div data-plans="home"></div>
+        </article>
         <article class="job">
           <button class="job-media" type="button" data-view="Job/Dumki_SMAGNet_Simulation.html" data-title="Lebukhali flood simulation" aria-label="Open the flood simulation">
             <img src="home/dumki.webp" width="878" height="500" alt="Flood simulation map of Lebukhali Union with flooded land in blue" loading="lazy"><span>Raise the water yourself</span>
@@ -459,9 +464,12 @@
   </dialog>
 
   <script src="js/kaliganj.js"></script>
+  <dialog class="viewer" id="planViewer"><div class="viewer-head"><h2></h2><div class="viewer-actions"><button class="button primary" type="button">Close</button></div></div><div class="viewer-body"></div></dialog>
+
   <script src="home/projects.js"></script>
   <script src="home/home.js"></script>
   <script src="home/widgets.js"></script>
+  <script src="home/plans.js"></script>
   <script src="home/town.js"></script>
 </body>
 </html>
