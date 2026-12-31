@@ -89,10 +89,10 @@
       const U = name => gl.getUniformLocation(prog, name);
       const uVP = U("vp"), uMix = U("mixw"), uGrow = U("grow"), uPal = U("pal");
 
-      /* Colours come from the --m- variables in home.css */
+      /* Colours come from the --t- variables in home.css */
       const colours = () => {
         const css = getComputedStyle(document.documentElement);
-        const hex = name => { const h = css.getPropertyValue("--m-" + name).trim(); return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255); };
+        const hex = name => { const h = css.getPropertyValue("--t-" + name).trim(); return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255); };
         gl.uniform3fv(uPal, ["built", "top", "farm", "trees", "water", "bare"].flatMap(hex));
       };
       colours();

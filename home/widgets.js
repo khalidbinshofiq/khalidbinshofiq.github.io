@@ -28,7 +28,7 @@
   }
   function picture(src, w, h, alt){
     const img = make("img");
-    Object.assign(img, { src: BASE + src, width: w, height: h, alt, loading: "lazy" });
+    Object.assign(img, { src: new URL(src, BASE).href, width: w, height: h, alt, loading: "lazy" });
     return img;
   }
   function swipe(w, h, left, right){
@@ -42,7 +42,7 @@
     input.addEventListener("input", () => box.style.setProperty("--p", input.value + "%"));
     const name = () => input.setAttribute("aria-label", `Slide to compare ${a.textContent} with ${b.textContent}`);
     name();
-    return { box, setRight(next){ under.src = BASE + next.src; under.alt = next.alt; b.textContent = next.label; name(); } };
+    return { box, setRight(next){ under.src = new URL(next.src, BASE).href; under.alt = next.alt; b.textContent = next.label; name(); } };
   }
   const key = items => make("ul", "key", ...items.map(([color, name]) => {
     const i = make("i"); i.style.background = color;
@@ -202,6 +202,12 @@
     }, 1), img, bar, key(ZONES.map(([n, c]) => [c, n])), out);
   }
 
-  const WIDGETS = { kaliganj, divisions, tod, trips, fakirhat };
+  /* ---------- Agargaon: land use, from the Urban Planning Studio ---------- */
+  function agargaon(box){
+    const map = (kind, label) => ({ src: `../../Academic/Urban/web/agargaon-${kind}.webp`, label, alt: `${label} land use within 500 m of Agargaon MRT station` });
+    box.append(swipe(1000, 1000, map("existing", "Existing"), map("proposed", "Proposed")).box);
+  }
+
+  const WIDGETS = { agargaon, kaliganj, divisions, tod, trips, fakirhat };
   document.querySelectorAll("[data-widget]").forEach(box => { box.classList.add("widget"); WIDGETS[box.dataset.widget](box); });
 })();
