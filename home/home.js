@@ -68,71 +68,6 @@
     });
   });
 
-  all(".swipe input").forEach(input => input.addEventListener("input", () => input.parentElement.style.setProperty("--p", input.value + "%")));
-
-  const segment = (id, change) => {
-    const buttons = all("button", $(id));
-    const pick = b => { buttons.forEach(x => x.setAttribute("aria-pressed", x === b)); change(b.dataset.seg); };
-    buttons.forEach(b => b.addEventListener("click", () => pick(b)));
-    change(buttons[0].dataset.seg);
-  };
-
-  /* Areas in km², from Table 7 of the Fakirhat manuscript (research/Urban_Potential.html) */
-  const CLASSES = [["Highly suitable", "#006400"], ["Suitable", "#7aab00"], ["Moderately suitable", "#f5e400"], ["Marginally suitable", "#ff9900"], ["Not suitable", "#ff2200"]];
-  const POLICY = {
-    development: [[44.35, 48.10, 36.58, 3.15, 28.33], "57.60%"],
-    balanced: [[36.11, 45.25, 41.61, 9.20, 28.33], "50.69%"],
-    conservation: [[35.13, 19.55, 47.87, 29.61, 28.33], "34.07%"]
-  };
-  const bar = make("div", "share-bar"), says = make("p");
-  CLASSES.forEach(([name, color]) => { const i = make("i"); i.style.background = color; i.title = name; bar.append(i); });
-  $("fakirhatShare").append(bar, says);
-  segment("fakirhat", key => {
-    const [areas, share] = POLICY[key];
-    $("fakirhatMap").src = `home/fakirhat-${key}.webp`;
-    all("i", bar).forEach((el, i) => { el.style.flexGrow = areas[i]; });
-    says.replaceChildren(make("strong", "", share), ` of the area is suitable or highly suitable for urban use (the two greens): ${(areas[0] + areas[1]).toFixed(2)} km².`);
-  });
-
-  const COVID = {
-    where: ["research/covid-regional-map.webp", "COVID-attributed trip reduction by US census division", "New England and the Pacific states cut trips because of COVID the most. The central states cut them least."],
-    when: ["research/covid-monthly.webp", "Bar chart of the modelled effect by month in 2022", "The effect peaked in February 2022 and faded through the year. Month of travel was the strongest predictor of all."],
-    who: ["home/covid-age.webp", "Line chart of the modelled effect by age", "By age: the tendency rises through early adulthood, stays high until about 60, then falls."]
-  };
-  segment("covid", key => {
-    const [src, alt, note] = COVID[key];
-    Object.assign($("covidMap"), { src, alt });
-    $("covidNote").textContent = note;
-  });
-
-  /* Drivers and accuracy by division, from research/Regional.html and its performance chart */
-  const DIVISIONS = {
-    Barishal: ["Elevation, population, food demand, national highway", [.633, .629, .641, .637]],
-    Chittagong: ["Population, elevation, slope", [.716, .721, .696, .673]],
-    Dhaka: ["Population, elevation, income, access to the city centre and highways", [.688, .685, .672, .639]],
-    Khulna: ["Population, elevation, rail and road, water", [.731, .719, .725, .655]],
-    Mymensingh: ["Elevation, population, water, city centre", [.656, .662, .668, .662]],
-    Rajshahi: ["Population, elevation, city centre, income and water", [.612, .621, .588, .641]],
-    Rangpur: ["Population, elevation, food demand, rail and regional access", [.612, .583, .610, .574]],
-    Sylhet: ["Population, elevation, water, city centre and railway", [.753, .743, .717, .717]]
-  };
-  const MODELS = ["Random Forest", "XGBoost", "Neural network", "Logistic regression"];
-  const divisionButtons = all("[data-division]");
-  function pickDivision(name){
-    divisionButtons.forEach(b => b.setAttribute("aria-pressed", b.dataset.division === name));
-    const [drivers, scores] = DIVISIONS[name];
-    const list = make("dl");
-    MODELS.forEach((model, i) => {
-      const line = make("dd"), fill = make("i");
-      fill.style.width = scores[i] * 100 + "%";
-      line.append(fill);
-      list.append(make("dt", "", model), line, make("dd", "", Math.round(scores[i] * 100) + "%"));
-    });
-    $("divisionOut").replaceChildren(make("h4", "", name), make("p", "", "Main drivers: " + drivers.toLowerCase() + "."), make("p", "note", "How often each model was right about change here:"), list);
-  }
-  divisionButtons.forEach(b => b.addEventListener("click", () => pickDivision(b.dataset.division)));
-  pickDivision("Dhaka");
-
   /* ---------- Viewer ---------- */
   const viewer = $("viewer"), stage = $("viewerBody");
   let list = [], at = 0;
@@ -344,6 +279,7 @@
   query.addEventListener("keydown", e => {
     if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); on = Math.max(0, Math.min(hits.length - 1, on + (e.key === "ArrowDown" ? 1 : -1))); mark(); }
     if(e.key === "Enter" && hits[on]){ e.preventDefault(); choose(hits[on]); }
+    if(e.key === "Escape"){ e.preventDefault(); search.close(); }
   });
   addEventListener("keydown", e => {
     if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); openSearch(); }

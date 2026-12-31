@@ -1,5 +1,5 @@
 /* =====================================================
-   HERO: Kaliganj growing from 2001 to 2031.
+   HERO: Kaliganj growing from 2004 to 2034.
    Draws js/kaliganj.js as a small 3D town with plain WebGL2 (no library).
    Without WebGL2 the picture inside .town-fallback stays visible.
    ===================================================== */
@@ -14,14 +14,15 @@
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Figures from research/LULC_Prediction.html. The study page gives no area for 2011. */
+  /* Areas corrected for map error, from Table 4 and Table 6 of the final manuscript */
   const NOTES = [
-    { from: 2001, big: "0.88 km²", text: "built-up land in 2001, a small core beside the river" },
-    { from: 2002, big: "", text: "The core thickens and new building follows the main roads" },
-    { from: 2012, big: "", text: "Growth spreads out from the centre and along the roads" },
-    { from: 2021, big: "2.22 km²", text: "built-up land in 2021, up 151% in twenty years" },
-    { from: 2022, big: "", text: "From here on it is a model scenario, learned from past growth" },
-    { from: 2031, big: "3.70 km²", text: "built-up land in the 2031 scenario (U-Net–ConvLSTM)" }
+    { from: 2004, big: "1.54 km²", text: "built-up land in 2004, a small core beside the Chitra River" },
+    { from: 2005, big: "", text: "New houses fill the gaps between old ones" },
+    { from: 2014, big: "2.06 km²", text: "built-up land in 2014, reaching out along the main road" },
+    { from: 2015, big: "", text: "Most new building stays within 50 metres of existing houses" },
+    { from: 2024, big: "3.03 km²", text: "built-up land in 2024, almost double the 2004 area" },
+    { from: 2025, big: "", text: "From here on it is a forecast, learned from past growth" },
+    { from: 2034, big: "+1.10 km²", text: "more built-up land by 2034, if recent growth continues" }
   ];
   let year = +slider.value;
 
@@ -30,7 +31,7 @@
     label.querySelector("b").textContent = Math.round(year);
     label.querySelector("strong").textContent = note.big;
     label.querySelector("span").textContent = note.text;
-    slider.style.setProperty("--fill", (year - 2001) / 30 * 100 + "%");
+    slider.style.setProperty("--fill", (year - 2004) / 30 * 100 + "%");
     slider.setAttribute("aria-valuetext", Math.round(year) + ". " + note.big + " " + note.text);
   }
 
@@ -54,7 +55,7 @@
     const VS = `#version 300 es
     layout(location=0) in vec3 p; layout(location=1) in vec3 n;
     layout(location=2) in vec3 c; layout(location=3) in vec4 f;
-    uniform mat4 vp; uniform vec4 mixw; uniform float grow;
+    uniform mat4 vp; uniform vec4 mixw; uniform float grow; uniform vec3 pal[6];
     out vec3 col;
     float rnd(vec2 v){ return fract(sin(dot(v, vec2(12.99,78.23))) * 43758.5); }
     void main(){
@@ -63,15 +64,15 @@
         float a = dot(f, mixw) * grow;
         float s = a < .06 ? 0. : .5 + .45 * a;
         q = vec3(c.x + (p.x - .5) * s, p.y * a * (5. + 6. * r), c.y + (p.z - .5) * s);
-        k = mix(vec3(.82,.20,.11), vec3(1.,.47,.27), p.y * (.55 + .45 * a));
+        k = mix(pal[0], pal[1], p.y * (.55 + .45 * a));
       } else {
         float deep = c.z > 2.5 && c.z < 3.5 ? -.5 : 0.;
         q = vec3(c.x + (p.x - .5) * 1.01, p.y > .5 ? deep : -3., c.y + (p.z - .5) * 1.01);
-        k = c.z < 1.5 ? vec3(.42,.56,.42) : c.z < 2.5 ? vec3(.17,.42,.31) : c.z < 3.5 ? vec3(.25,.66,.82) : vec3(.72,.66,.42);
+        k = c.z < 1.5 ? pal[2] : c.z < 2.5 ? pal[3] : c.z < 3.5 ? pal[4] : pal[5];
         k *= .93 + .12 * r;
-        if(p.y < .5) k *= .5;
+        if(p.y < .5) k *= .74;
       }
-      float light = .62 + .38 * max(0., dot(n, normalize(vec3(-.5,.9,.35))));
+      float light = .78 + .24 * max(0., dot(n, normalize(vec3(-.5,.9,.35))));
       col = k * light; gl_Position = vp * vec4(q, 1.);
     }`;
     const FS = `#version 300 es
@@ -86,7 +87,15 @@
       stage.classList.add("has-3d");
       gl.useProgram(prog);
       const U = name => gl.getUniformLocation(prog, name);
-      const uVP = U("vp"), uMix = U("mixw"), uGrow = U("grow");
+      const uVP = U("vp"), uMix = U("mixw"), uGrow = U("grow"), uPal = U("pal");
+
+      /* Colours come from the --m- variables in home.css */
+      const colours = () => {
+        const css = getComputedStyle(document.documentElement);
+        const hex = name => { const h = css.getPropertyValue("--m-" + name).trim(); return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255); };
+        gl.uniform3fv(uPal, ["built", "top", "farm", "trees", "water", "bare"].flatMap(hex));
+      };
+      colours();
 
       /* Unit box without its floor: top first, so the land can draw only what shows */
       const box = [];
@@ -143,7 +152,7 @@
         gl.viewport(0, 0, W, H);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.uniformMatrix4fv(uVP, false, camera());
-        const t = (year - 2001) / 10, m = [0, 0, 0, 0], i = Math.min(2, Math.floor(t));
+        const t = (year - 2004) / 10, m = [0, 0, 0, 0], i = Math.min(2, Math.floor(t));
         m[i] = 1 - (t - i); m[i + 1] = t - i;
         gl.uniform4fv(uMix, m); gl.uniform1f(uGrow, grow);
         [landSet, builtSet].forEach(s => { gl.bindVertexArray(s.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, s.count); });
@@ -156,9 +165,9 @@
         const dt = Math.min(.2, (now - last) / 1000); last = now;
         if(grow < 1) grow = Math.min(1, grow + dt / 1.1);
         if(playing){
-          year = Math.min(2031, year + dt * 5);
+          year = Math.min(2034, year + dt * 5);
           slider.value = Math.round(year); writeNote();
-          if(year >= 2031) setPlaying(false);
+          if(year >= 2034) setPlaying(false);
         }
         if(spin && !dragging) yaw += dt * .06;
         draw();
@@ -170,12 +179,12 @@
       }
       function setPlaying(on){
         playing = on;
-        play.textContent = on ? "Pause" : year >= 2031 ? "Play again" : "Play growth";
+        play.textContent = on ? "Pause" : year >= 2034 ? "Play again" : "Play growth";
         wake();
       }
 
       play.addEventListener("click", () => {
-        if(!playing && year >= 2031) year = 2001;
+        if(!playing && year >= 2034) year = 2004;
         setPlaying(!playing);
       });
       slider.addEventListener("input", () => { year = +slider.value; if(playing) setPlaying(false); writeNote(); wake(); });
@@ -218,7 +227,7 @@
         if(!c || !c[0]){ tip.hidden = true; return; }
         const f = [c[1] >> 4, c[1] & 15, c[2] >> 4, c[2] & 15].map(v => v > 6);
         const first = f.indexOf(true);
-        tip.textContent = first < 0 ? NAMES[c[0]] : first === 3 ? "Built up in the 2031 scenario" : "Built up by " + [2001, 2011, 2021][first];
+        tip.textContent = first < 0 ? NAMES[c[0]] : first === 3 ? "Built up in the 2034 forecast" : "Built up by " + [2004, 2014, 2024][first];
         tip.style.left = Math.min(r.width - 230, e.clientX - r.left + 16) + "px";
         tip.style.top = e.clientY - r.top + 16 + "px";
         tip.hidden = false;
@@ -229,8 +238,8 @@
       document.addEventListener("visibilitychange", wake);
       canvas.addEventListener("webglcontextlost", () => stage.classList.remove("has-3d"));
 
-      /* Open on 2001 and let the town grow once by itself */
-      if(calm) wake(); else { year = 2001; slider.value = 2001; setTimeout(() => setPlaying(true), 900); }
+      /* Open on 2004 and let the town grow once by itself */
+      if(calm) wake(); else { year = 2004; slider.value = 2004; setTimeout(() => setPlaying(true), 900); }
       wake();
     }
   }

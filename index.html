@@ -35,19 +35,19 @@
           <p class="role">Urban &amp; Regional Planner</p>
           <p class="lead">I study how towns in Bangladesh grow, flood and move, using maps, satellite images and machine learning.</p>
           <div class="actions">
-            <a class="button hot" href="#current-research">See my research</a>
+            <a class="button primary" href="#current-research">See my research</a>
             <a class="button" href="#recent-projects">Explore the maps</a>
           </div>
         </div>
         <div class="town" id="town">
-          <img class="town-fallback" src="home/kaliganj-2031.webp" alt="Map of Kaliganj with built-up land in red" width="1060" height="1095">
-          <canvas id="townCanvas" tabindex="0" role="img" aria-label="3D model of Kaliganj, Bangladesh. Red columns are built-up land. Drag or use the arrow keys to turn it."></canvas>
+          <img class="town-fallback" src="research/final/kaliganj-2034.webp" alt="Map of Kaliganj with built-up land highlighted" width="1100" height="1152">
+          <canvas id="townCanvas" tabindex="0" role="img" aria-label="3D model of Kaliganj, Bangladesh. Raised columns are built-up land. Drag or use the arrow keys to turn it."></canvas>
           <div class="town-tip" id="townTip" hidden></div>
           <div class="town-panel" id="townControls">
-            <p class="town-label" id="townLabel"><b>2031</b><strong>3.70 km²</strong><span>built-up land in the 2031 scenario</span></p>
+            <p class="town-label" id="townLabel"><b>2034</b><strong>+1.10 km²</strong><span>more built-up land by 2034, if recent growth continues</span></p>
             <div class="town-slider">
-              <input type="range" id="townYear" min="2001" max="2031" value="2031" step="1" aria-label="Year">
-              <div class="ticks" aria-hidden="true"><span>2001</span><span>2011</span><span>2021</span><span>2031</span></div>
+              <input type="range" id="townYear" min="2004" max="2034" value="2034" step="1" aria-label="Year">
+              <div class="ticks" aria-hidden="true"><span>2004</span><span>2014</span><span>2024</span><span>2034</span></div>
             </div>
             <div class="town-buttons">
               <button type="button" id="townPlay">Play growth</button>
@@ -55,7 +55,7 @@
               <button type="button" data-zoom="0.8" aria-label="Zoom out">−</button>
             </div>
           </div>
-          <p class="town-note">Kaliganj, Bangladesh, simplified from the maps in <a href="research/LULC_Prediction.html">my study</a>. Red is built-up land. Heights show how built up each cell is, not building height. Years between the four maps are blended. Drag to turn.</p>
+          <p class="town-note">Kaliganj, Bangladesh, simplified from the maps in <a href="research/LULC_Prediction.html">my study</a>. Raised columns are built-up land. Heights show how built up each cell is, not building height. Years between the four maps are blended. Drag to turn.</p>
         </div>
       </div>
     </section>
@@ -70,115 +70,78 @@
         <div class="studies">
           <div class="study-tabs" role="tablist" aria-label="Research studies">
           <button class="study-tab" type="button" role="tab" id="tab-kaliganj" aria-controls="study-kaliganj" aria-selected="true">
-            <strong>Forecasting a small town</strong><span>Deep learning · Urban growth</span>
+            <strong>Forecasting a small town</strong><span>Kaliganj · Deep learning</span>
           </button>
           <button class="study-tab" type="button" role="tab" id="tab-drivers" aria-controls="study-drivers" aria-selected="false" tabindex="-1">
-            <strong>What drives urban growth</strong><span>Bangladesh · Machine learning</span>
+            <strong>What predicts urban growth</strong><span>Bangladesh · Machine learning</span>
           </button>
           <button class="study-tab" type="button" role="tab" id="tab-tod" aria-controls="study-tod" aria-selected="false" tabindex="-1">
-            <strong>Dhaka’s transit potential</strong><span>Transit-oriented development · Ongoing</span>
+            <strong>Dhaka’s transit potential</strong><span>2011 to 2022 · Optimisation</span>
           </button>
           <button class="study-tab" type="button" role="tab" id="tab-covid" aria-controls="study-covid" aria-selected="false" tabindex="-1">
-            <strong>Why Americans travelled less</strong><span>Travel behaviour · Random Forest</span>
+            <strong>Why Americans travelled less</strong><span>COVID-19 · Travel survey</span>
           </button>
           <button class="study-tab" type="button" role="tab" id="tab-fakirhat" aria-controls="study-fakirhat" aria-selected="false" tabindex="-1">
-            <strong>Where a rural area could urbanise</strong><span>Suitability · Scenario planning</span>
+            <strong>Where the rural becomes urban</strong><span>Fakirhat · Scenario planning</span>
           </button>
           </div>
           <article class="study" role="tabpanel" id="study-kaliganj" aria-labelledby="tab-kaliganj">
-            <div class="study-visual">
-              <div class="swipe" style="--p:50%">
-                <img src="home/kaliganj-plan.webp" width="1060" height="1095" alt="Overlay of the 2031 growth scenario on the master plan proposal" loading="lazy">
-                <img class="over" src="home/kaliganj-2031.webp" width="1060" height="1095" alt="Land cover scenario for Kaliganj in 2031" loading="lazy">
-                <span class="swipe-label left">2031 scenario</span><span class="swipe-label right">Against the master plan</span>
-                <input type="range" min="0" max="100" value="50" aria-label="Slide to compare 2031 scenario with Against the master plan">
-              </div>
-              <p class="note">Drag to compare. Left: built-up land in red. Right: pink is growth inside the plan, dark grey is growth outside it, yellow is planned land not expected to develop by 2031.</p>
-            </div>
+            <div class="study-visual"><div data-widget="kaliganj"></div></div>
             <div class="study-text">
-              <h3>Spatially Explicit Deep Learning for Urban Growth Forecasting and Master Plan Evaluation in a Data-Scarce Small Town</h3>
-              <p>Can old satellite images show where a small town will build next? Four models were tested on Kaliganj, and the best one was checked against the town’s own master plan.</p>
-              <div class="figures"><div><strong>+151%</strong><span>built-up land, 2001 to 2021</span></div><div><strong>91.55%</strong><span>of forecast growth falls inside the plan</span></div><div><strong>35.25%</strong><span>of the planned area is forecast to develop</span></div></div>
+              <h3>Urban Growth Forecasting and Master Plan Evaluation in a Data-Scarce Small Town</h3>
+              <p>Small towns in Bangladesh grow faster than the evidence planners need. This study maps Kaliganj in 2004, 2014 and 2024, tests eight models against each other, and checks the town’s growth against its 2031 Master Plan.</p>
+              <div class="figures"><div><strong>1.54 → 3.03 km²</strong><span>built-up land, 2004 to 2024</span></div><div><strong>92%</strong><span>of forecast growth falls where the plan accepts building</span></div><div><strong>87%</strong><span>of it replaces land now under trees</span></div></div>
               <div class="actions">
-                <a class="button primary" href="research/LULC_Prediction.html">Read the full study</a>
+                <a class="button primary" href="research/LULC_Prediction.html">See the study</a>
                 <button class="button" type="button" data-view="research/LULC_Prediction.html" data-title="Forecasting a small town">Quick preview</button>
               </div>
             </div>
           </article>
           <article class="study" role="tabpanel" id="study-drivers" aria-labelledby="tab-drivers" hidden>
-            <div class="study-visual">
-              <div class="divisions">
-                <img src="home/divisions.webp" width="980" height="1100" alt="Map of the eight divisions of Bangladesh" loading="lazy">
-                <button type="button" data-division="Rangpur" style="left:25%;top:18.6%" aria-pressed="false">Rangpur</button>
-                <button type="button" data-division="Rajshahi" style="left:21%;top:37.8%" aria-pressed="false">Rajshahi</button>
-                <button type="button" data-division="Mymensingh" style="left:52%;top:34.4%" aria-pressed="false">Mymensingh</button>
-                <button type="button" data-division="Sylhet" style="left:75.7%;top:37.2%" aria-pressed="false">Sylhet</button>
-                <button type="button" data-division="Dhaka" style="left:46.3%;top:51.7%" aria-pressed="true">Dhaka</button>
-                <button type="button" data-division="Khulna" style="left:28.5%;top:65.3%" aria-pressed="false">Khulna</button>
-                <button type="button" data-division="Barishal" style="left:43.9%;top:71.7%" aria-pressed="false">Barishal</button>
-                <button type="button" data-division="Chittagong" style="left:81.1%;top:71%" aria-pressed="false">Chittagong</button>
-              </div>
-              <div class="division-out" id="divisionOut" aria-live="polite"></div>
-            </div>
+            <div class="study-visual"><div data-widget="divisions"></div></div>
             <div class="study-text">
-              <h3>Subnational Heterogeneity in the Drivers of Urban Expansion in Bangladesh: A Multi-Model Analysis of Built-Up Change</h3>
-              <p>Population and elevation matter almost everywhere. Beyond that, each division has its own story: highways in Barishal, rail in Khulna, water in Sylhet. Pick a division on the map.</p>
-              <div class="figures"><div><strong>8</strong><span>divisions compared</span></div><div><strong>10</strong><span>possible drivers tested</span></div><div><strong>0.722</strong><span>best national AUC, Random Forest</span></div></div>
+              <h3>Subnational Heterogeneity in the Predictors of Built-Up Expansion in Bangladesh: A Multi-Model Analysis</h3>
+              <p>Population density and elevation come first almost everywhere. Behind them, each division has its own order. Pick a division on the map to see it.</p>
+              <div class="figures"><div><strong>23 of 32</strong><span>division models put population density first</span></div><div><strong>0.722</strong><span>best national AUC, Random Forest</span></div><div><strong>0.63 to 0.82</strong><span>AUC range across divisions</span></div></div>
               <div class="actions">
-                <a class="button primary" href="research/Regional.html">Read the full study</a>
-                <button class="button" type="button" data-view="research/Regional.html" data-title="What drives urban growth">Quick preview</button>
+                <a class="button primary" href="research/Regional.html">See the study</a>
+                <button class="button" type="button" data-view="research/Regional.html" data-title="What predicts urban growth">Quick preview</button>
               </div>
             </div>
           </article>
           <article class="study" role="tabpanel" id="study-tod" aria-labelledby="tab-tod" hidden>
-            <div class="study-visual">
-              <div class="swipe" style="--p:50%">
-                <img src="home/dhaka-2022.webp" width="816" height="1164" alt="Population density of Dhaka in 2022" loading="lazy">
-                <img class="over" src="home/dhaka-2011.webp" width="816" height="1164" alt="Population density of Dhaka in 2011" loading="lazy">
-                <span class="swipe-label left">2011</span><span class="swipe-label right">2022</span>
-                <input type="range" min="0" max="100" value="50" aria-label="Slide to compare 2011 with 2022">
-              </div>
-              <p class="note">Drag to compare population density in 2011 and 2022. Darker means denser.</p>
-            </div>
+            <div class="study-visual"><div data-widget="tod"></div></div>
             <div class="study-text">
-              <h3>Temporal Variation of TOD Potential in Dhaka</h3>
-              <p>Where in Dhaka could homes and jobs cluster around transit, and how has that changed? The indicator maps are being built now. The final index comes next.</p>
-              <div class="figures"><div><strong>2011–2022</strong><span>period compared</span></div><div><strong>5D</strong><span>framework: density, diversity, design, destinations, distance</span></div></div>
+              <h3>Temporal change in transit-oriented development potential in Dhaka between 2011 and 2022: a 5D index with ant colony optimised weights</h3>
+              <p>Twelve indicators on a 250 m grid show how ready each part of Dhaka was for transit before its first metro line opened, and where that potential grew or was lost.</p>
+              <div class="figures"><div><strong>+16%</strong><span>average TOD potential, 0.387 to 0.450</span></div><div><strong>57%</strong><span>of the gain came from a better mix of uses</span></div><div><strong>192 km²</strong><span>compared in both years</span></div></div>
               <div class="actions">
-                <a class="button primary" href="research/tod.html">Read the full study</a>
+                <a class="button primary" href="research/tod.html">See the study</a>
                 <button class="button" type="button" data-view="research/tod.html" data-title="Dhaka’s transit potential">Quick preview</button>
               </div>
             </div>
           </article>
           <article class="study" role="tabpanel" id="study-covid" aria-labelledby="tab-covid" hidden>
-            <div class="study-visual">
-              <div class="segment" id="covid"><button type="button" data-seg="where" aria-pressed="true">Where</button><button type="button" data-seg="when" aria-pressed="false">When</button><button type="button" data-seg="who" aria-pressed="false">Who</button></div>
-              <img id="covidMap" class="plain-map" src="research/covid-regional-map.webp" width="1379" height="975" alt="COVID-attributed trip reduction by US census division" loading="lazy">
-              <p class="note" id="covidNote" aria-live="polite">New England and the Pacific states cut trips because of COVID the most. The central states cut them least.</p>
-            </div>
+            <div class="study-visual"><div data-widget="trips"></div></div>
             <div class="study-text">
-              <h3>Factors Associated with COVID-related Trip Reduction Behavior in the United States</h3>
-              <p>Using the 2022 US household travel survey, this study separates people who cut trips because of COVID from those who had other reasons.</p>
-              <div class="figures"><div><strong>2,389</strong><span>travellers in the final sample</span></div><div><strong>0.957</strong><span>test accuracy</span></div><div><strong>16</strong><span>factors studied</span></div></div>
+              <h3>Factors associated with COVID-19-related trip reduction in the United States: evidence from the 2022 National Household Travel Survey</h3>
+              <p>Travel surveys rarely say why people stay home. This one did, so the study could separate trips given up over COVID-19 from trips given up over cost, health or time.</p>
+              <div class="figures"><div><strong>26.2%</strong><span>of people who travelled less cited COVID-19</span></div><div><strong>4,093</strong><span>people who took fewer trips</span></div><div><strong>0.712</strong><span>AUC of logistic regression, which no model clearly beat</span></div></div>
               <div class="actions">
-                <a class="button primary" href="research/Trip.html">Read the full study</a>
+                <a class="button primary" href="research/Trip.html">See the study</a>
                 <button class="button" type="button" data-view="research/Trip.html" data-title="Why Americans travelled less">Quick preview</button>
               </div>
             </div>
           </article>
           <article class="study" role="tabpanel" id="study-fakirhat" aria-labelledby="tab-fakirhat" hidden>
-            <div class="study-visual">
-              <div class="segment" id="fakirhat"><button type="button" data-seg="development" aria-pressed="true">Development first</button><button type="button" data-seg="balanced" aria-pressed="false">Balanced</button><button type="button" data-seg="conservation" aria-pressed="false">Conservation first</button></div>
-              <img id="fakirhatMap" class="plain-map" src="home/fakirhat-development.webp" width="1100" height="989" alt="Suitability map of Fakirhat under the selected policy" loading="lazy">
-              <div class="share" id="fakirhatShare" aria-live="polite"></div>
-            </div>
+            <div class="study-visual"><div data-widget="fakirhat"></div></div>
             <div class="study-text">
-              <h3>Identifying Potential Urban Areas in Rural Bangladesh: A Spatial Assessment Using an OWA–LSP Computational Framework under Alternative Development Scenarios</h3>
-              <p>How much of Fakirhat could take urban growth depends on what planners care about. Switch the policy and watch the map change.</p>
-              <div class="figures"><div><strong>17</strong><span>factors combined</span></div><div><strong>697</strong><span>sensitivity runs</span></div><div><strong>35.13 km²</strong><span>highly suitable under all three policies</span></div></div>
+              <h3>Where does the rural become urban? A scenario-based spatial assessment using an OWA–⁠LSP computational framework in Bangladesh</h3>
+              <p>Fakirhat is rural by law, but parts of it already work like a town. Switch the planning choice and watch how much land counts as urban.</p>
+              <div class="figures"><div><strong>81.36 km²</strong><span>has urban potential under the balanced choice</span></div><div><strong>17.65%</strong><span>is conservation land in all three</span></div><div><strong>697</strong><span>sensitivity tests, moving 0.36% of land on average</span></div></div>
               <div class="actions">
-                <a class="button primary" href="research/Urban_Potential.html">Read the full study</a>
-                <button class="button" type="button" data-view="research/Urban_Potential.html" data-title="Where a rural area could urbanise">Quick preview</button>
+                <a class="button primary" href="research/Urban_Potential.html">See the study</a>
+                <button class="button" type="button" data-view="research/Urban_Potential.html" data-title="Where the rural becomes urban">Quick preview</button>
               </div>
             </div>
           </article>
@@ -496,6 +459,7 @@
   <script src="js/kaliganj.js"></script>
   <script src="home/projects.js"></script>
   <script src="home/home.js"></script>
+  <script src="home/widgets.js"></script>
   <script src="home/town.js"></script>
 </body>
 </html>
