@@ -247,7 +247,9 @@
     ...RECENT_PROJECTS.map(p => ({ title: p.title, info: `Project · ${p.place} · ${p.meta}`, run: () => view([p], 0) })),
     { title: "Flood mapping in Dumki", info: "Work · SMAGNet, Sentinel-1, coastal planning", go: "Job/Dumki_SMAGNet.html" },
     { title: "Structure plans of Kaliganj, Fakirhat and Dumki", info: "Work · Transport chapters", go: "Job/structure-plans.html" },
-    { title: "Fakirhat transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html" },
+    { title: "Fakirhat transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#fakirhat" },
+    { title: "Kaliganj transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#kaliganj" },
+    { title: "Dumki transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#dumki" },
     ...studios.map(s => ({ title: s.dataset.title, info: "Studio · " + s.dataset.desc, more: s.dataset.search, go: s.dataset.link })),
     ...[["Education", "education"], ["Undergraduate thesis", "thesis"], ["Awards and certificates", "achievements"], ["IELTS 7.0", "IELTS"], ["Contact", "contact"]].map(([title, id]) => ({ title, info: "On this page", go: "#" + id })),
     ...all(".tool").map(t => ({ title: t.textContent.trim(), info: "Tool", go: "#skills-badges" }))
