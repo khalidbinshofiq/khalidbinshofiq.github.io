@@ -247,6 +247,7 @@
     ...RECENT_PROJECTS.map(p => ({ title: p.title, info: `Project · ${p.place} · ${p.meta}`, run: () => view([p], 0) })),
     { title: "Flood mapping in Dumki", info: "Work · SMAGNet, Sentinel-1, coastal planning", go: "Job/Dumki_SMAGNet.html" },
     { title: "Structure plans of Kaliganj, Fakirhat and Dumki", info: "Work · Transport chapters", go: "Job/structure-plans.html" },
+    { title: "From drone photos to maps", info: "On this page · Orthophoto, DSM and DTM in Agisoft Metashape", more: "drone photogrammetry point cloud tie points", go: "#drone-mapping" },
     { title: "Fakirhat transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#fakirhat" },
     { title: "Kaliganj transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#kaliganj" },
     { title: "Dumki transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#dumki" },
