@@ -1,9 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Earth's Fire Calendar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="../fonts/times.css">
 <style>
   :root {
     color-scheme: dark;
@@ -17,8 +15,8 @@
     --edge: rgba(255, 255, 255, 0.09);
     --edge-2: rgba(255, 255, 255, 0.18);
     --chip: rgba(20, 18, 17, 0.92);
-    --sans: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --sans: "Site Times", "Times New Roman", Times, serif;
+    --mono: "Site Times", "Times New Roman", Times, serif;
     --bottom-h: 176px;
   }
   html, body { height: 100%; }
@@ -104,7 +102,7 @@
   .rank .v { font: 500 11px var(--mono); color: var(--amber); font-variant-numeric: tabular-nums; }
 
   .legend { flex: none; font: 400 9.5px/1 var(--mono); color: var(--ink-2); padding: 0 2px; }
-  .legend .lt { letter-spacing: 0.06em; text-transform: uppercase; }
+  .legend .lt { letter-spacing: 0; text-transform: uppercase; }
   .legend .ramp { height: 8px; border-radius: 4px; margin: 6px 0 5px; }
   .legend .ticks { display: flex; justify-content: space-between; color: var(--ink-3); }
 
@@ -134,7 +132,7 @@
   .track { position: relative; height: 58px; cursor: pointer; touch-action: none; border-radius: 6px; outline: none; }
   .track svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .track text { font: 400 9px var(--mono); fill: var(--ink-3); }
-  .track .who { font: 500 9px var(--mono); fill: var(--ink-2); letter-spacing: 0.06em; text-transform: uppercase; }
+  .track .who { font: 500 9px var(--mono); fill: var(--ink-2); letter-spacing: 0; text-transform: uppercase; }
   .speed button { padding: 7px 8px; font-size: 9.5px; }
 
   .tip { position: absolute; left: 0; top: 0; pointer-events: none; background: rgba(14,12,11,0.95); border: 1px solid var(--edge-2); border-radius: 8px; padding: 7px 10px; font: 400 12px/1.4 var(--sans); white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.6); z-index: 5; }

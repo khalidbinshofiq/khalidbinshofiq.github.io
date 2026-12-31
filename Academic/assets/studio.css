@@ -3,7 +3,7 @@
    Same colours, font and dark mode as the main portfolio.
    ===================================================== */
 :root{
-  --font: "Inter", Arial, Helvetica, "Segoe UI", Roboto, sans-serif;
+  --font: "Site Times", "Times New Roman", Times, serif;
   --bg: #f4f7f9;
   --surface: #ffffff;
   --surface-soft: #f7f9fb;
