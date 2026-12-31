@@ -120,10 +120,10 @@
     const holder = make("div"), out = make("p", "readout"); out.setAttribute("aria-live", "polite");
     box.append(segment([["compare", "2011 and 2022"], ["change", "What changed"]], k => {
       if(k === "compare"){
-        holder.replaceChildren(s.box, key([["#e4edf7", "Very low"], ["#ccdcee", "Low"], ["#a4c0de", "Moderate"], ["#89a5c8", "High"], ["#7688a0", "Very high"]]));
+        holder.replaceChildren(s.box, key([["#cce3fd", "Very low"], ["#9dc8f7", "Low"], ["#519ced", "Moderate"], ["#2370cd", "High"], ["#0e3d7e", "Very high"]]));
         out.replaceChildren(strong("18.8 to 58.1 km²"), ": the land with very high potential tripled. The red and white line is the new metro.");
       }else{
-        holder.replaceChildren(change, key([["#be7c81", "Clear loss"], ["#ebcece", "Small loss"], ["#f0f0f0", "Stable"], ["#ccdcee", "Small gain"], ["#89a5c8", "Gain"], ["#7688a0", "Large gain"]]));
+        holder.replaceChildren(change, key([["#dc3c3d", "Clear loss"], ["#f3a5a5", "Small loss"], ["#e6e6e6", "Stable"], ["#9dc8f7", "Small gain"], ["#2370cd", "Gain"], ["#0e3d7e", "Large gain"]]));
         out.replaceChildren(strong("80% of cells"), " gained potential and 9% lost it. The losses sit where open space was recorded in 2011 but not in 2022.");
       }
     }), holder, out);
