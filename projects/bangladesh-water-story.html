@@ -34,7 +34,7 @@
 
   .panel { position: absolute; z-index: 3; left: 24px; top: calc(env(safe-area-inset-top, 0px) + 20px); width: 360px; display: grid; gap: 14px; max-height: calc(100% - var(--dock-h, 200px) - 28px); overflow-y: auto; scrollbar-width: none; }
   .panel::-webkit-scrollbar { display: none; }
-  .kicker { margin: 0; font: 500 11px/1.3 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2); }
+  .kicker { margin: 0; font: 500 12.5px/1.3 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2); }
   h1 { margin: 6px 0 0; font: 500 34px/1.08 var(--sans); letter-spacing: -0.015em; text-wrap: balance; }
   h1 [lang="bn"] { display: block; font: 400 17px/1.4 var(--bn); color: var(--ink-3); margin-top: 6px; letter-spacing: 0; }
   .lede { margin: 0; font: 400 14px/1.5 var(--sans); color: var(--ink-2); max-width: 44ch; }
@@ -43,12 +43,12 @@
   .fact b { font: 500 30px/1 var(--sans); font-variant-numeric: tabular-nums; }
   .fact span { font: 400 12.5px/1.45 var(--sans); color: var(--ink-2); }
   .legend { display: grid; gap: 6px; background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; padding: 12px 16px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .legend h2 { margin: 0 0 2px; font: 500 10px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); display: flex; justify-content: space-between; }
+  .legend h2 { margin: 0 0 2px; font: 500 12.5px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); display: flex; justify-content: space-between; }
   .row { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; }
   .sw { width: 10px; height: 10px; border-radius: 50%; }
   .sw.sq { border-radius: 2px; }
   .row .t { font: 400 12.5px/1.3 var(--sans); }
-  .row .t small { display: block; font: 400 10.5px/1.3 var(--mono); color: var(--ink-3); }
+  .row .t small { display: block; font: 400 12.5px/1.3 var(--mono); color: var(--ink-3); }
   .row .v { font: 500 13px/1 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
   .row.total { border-top: 1px solid var(--edge); padding-top: 8px; }
 
@@ -56,7 +56,7 @@
     background: linear-gradient(to bottom, rgba(4,5,7,0) 0, rgba(4,5,7,0.9) 44px, #040507 80px); display: grid; gap: 6px; }
   .dock-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; }
   .date { font: 400 28px/1 var(--sans); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-  .keys { display: flex; gap: 14px; flex-wrap: wrap; font: 400 10.5px/1 var(--mono); color: var(--ink-3); align-items: center; }
+  .keys { display: flex; gap: 14px; flex-wrap: wrap; font: 400 12.5px/1 var(--mono); color: var(--ink-3); align-items: center; }
   .keys i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
   .keys i.line { height: 0; border-top: 2px solid #e8ecef; border-radius: 0; }
   .keys i.dash { height: 0; border-top: 2px dashed var(--rain); border-radius: 0; }
@@ -64,25 +64,25 @@
   .round { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--edge); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
   .round svg { width: 15px; height: 15px; }
   .round.small { width: 30px; height: 30px; } .round.small svg { width: 13px; height: 13px; }
-  .speed { height: 30px; min-width: 42px; border-radius: 15px; border: 1px solid var(--edge); background: var(--paper); font: 500 11px/1 var(--mono); color: var(--ink-2); cursor: pointer; padding: 0 10px; }
+  .speed { height: 30px; min-width: 42px; border-radius: 15px; border: 1px solid var(--edge); background: var(--paper); font: 500 12.5px/1 var(--mono); color: var(--ink-2); cursor: pointer; padding: 0 10px; }
   .round:hover, .speed:hover { background: var(--paper-hover); }
   .chart { position: relative; height: 120px; cursor: ew-resize; touch-action: none; }
   .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .chart .ytick text, .chart .mlab { font: 400 9.5px var(--mono); fill: var(--ink-3); }
+  .chart .ytick text, .chart .mlab { font: 400 12.5px var(--mono); fill: var(--ink-3); }
   .chart .grid { stroke: rgba(255,255,255,0.07); }
   .chart .base { stroke: rgba(255,255,255,0.28); }
   .chart .tick { stroke: rgba(255,255,255,0.25); }
   .chart .cur { stroke: #fff; stroke-width: 1.3; }
-  .readout { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font: 400 11px/1.2 var(--sans); color: var(--ink-2); pointer-events: none; }
+  .readout { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font: 400 12.5px/1.2 var(--sans); color: var(--ink-2); pointer-events: none; }
   .readout b { font: 600 12.5px var(--sans); color: var(--ink); }
-  .foot { font: 400 10.5px/1.55 var(--mono); color: var(--ink-3); }
-  .tip { position: absolute; left: 0; top: 0; pointer-events: none; background: rgba(14,17,21,0.95); border: 1px solid var(--edge); border-radius: 8px; padding: 7px 10px; font: 400 12px/1.4 var(--sans); white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.6); }
-  .tip b { font-weight: 600; } .tip .m { font: 400 10.5px var(--mono); color: var(--ink-3); }
-  .maplabel { position: absolute; left: 0; top: 0; pointer-events: none; font: 400 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.28); white-space: nowrap; transform: translate(-50%, -50%); }
-  .maplabel.river { letter-spacing: 0.04em; text-transform: none; font: italic 400 11.5px/1 var(--sans); color: rgba(210,220,230,0.42); }
-  .maplabel.note { letter-spacing: 0.02em; text-transform: none; font: 400 10.5px/1.3 var(--mono); color: rgba(255,255,255,0.45); transform: translate(8px, -50%); }
+  .foot { font: 400 12.5px/1.55 var(--mono); color: var(--ink-3); }
+  .tip { position: absolute; left: 0; top: 0; pointer-events: none; background: rgba(14,17,21,0.95); border: 1px solid var(--edge); border-radius: 8px; padding: 7px 10px; font: 400 12.5px/1.4 var(--sans); white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.6); }
+  .tip b { font-weight: 600; } .tip .m { font: 400 12.5px var(--mono); color: var(--ink-3); }
+  .maplabel { position: absolute; left: 0; top: 0; pointer-events: none; font: 400 12.5px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.28); white-space: nowrap; transform: translate(-50%, -50%); }
+  .maplabel.river { letter-spacing: 0.04em; text-transform: none; font: italic 400 12.5px/1 var(--sans); color: rgba(210,220,230,0.42); }
+  .maplabel.note { letter-spacing: 0.02em; text-transform: none; font: 400 12.5px/1.3 var(--mono); color: rgba(255,255,255,0.45); transform: translate(8px, -50%); }
   .maplabel.bd { color: rgba(255,255,255,0.7); font-weight: 500; }
-  .status { position: absolute; left: 60%; top: 42%; transform: translate(-50%, -50%); font: 400 12px var(--mono); color: var(--ink-3); }
+  .status { position: absolute; left: 60%; top: 42%; transform: translate(-50%, -50%); font: 400 12.5px var(--mono); color: var(--ink-3); }
   button:focus-visible, .chart:focus-visible { outline: 2px solid var(--brahma); outline-offset: 2px; }
 
   @media (max-width: 900px) {
@@ -96,7 +96,7 @@
     .legend { margin-top: 10px; }
     h1 { font-size: 25px; }
     .mapwrap { position: relative !important; inset: auto !important; width: 100%; aspect-ratio: 1.62; max-width: 100%; order: 2; }
-    .maplabel { font-size: 9px; letter-spacing: 0.08em; }
+    .maplabel { font-size: 12.5px; letter-spacing: 0.08em; }
     .maplabel.river, .maplabel.note { display: none; }
     .facts, .legend { order: 3; }
     .dock { position: static; background: none; padding: 8px 16px calc(env(safe-area-inset-bottom, 0px) + 16px); order: 4; }

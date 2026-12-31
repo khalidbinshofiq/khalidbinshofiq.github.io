@@ -1,0 +1,63 @@
+/* Research pages. Loaded after home/home.css, which holds the colours, bars, buttons and viewer. */
+.study-hero{ padding: clamp(40px, 6vw, 84px) 0 clamp(36px, 5vw, 64px); background: var(--mist); }
+.study-hero h1{ max-width: 23em; font-size: clamp(26px, 2.95vw, 39px); letter-spacing: -.02em; line-height: 1.1; }
+.by{ margin-top: 18px; color: var(--mist-soft); font-size: 16.5px; }
+.study-lead{ max-width: 40em; margin: 22px 0 34px; color: var(--mist-soft); font-size: 18px; line-height: 1.45; }
+.study-hero .figures{ gap: 22px 40px; }
+.study-hero .figures div{ flex: 1 1 220px; }
+.study-hero .figures span{ color: var(--mist-soft); }
+#try .head{ margin-inline: auto; max-width: 660px; }
+.finding + .finding{ margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
+.finding-text{ max-width: 44em; }
+.finding-text p{ margin-top: 14px; font-size: 17px; }
+.media{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 28px; margin-top: 30px; }
+.media > *{ grid-column: 1 / -1; }
+/* a tall figure is held to a readable width */
+.media > .narrow{ justify-self: center; width: min(100%, 820px); }
+.stage{ margin-top: 34px; }
+.stage .media{ margin-top: 14px; }
+.stage .fig{ animation: show .35s ease; }
+.stage .segment{ flex-wrap: wrap; margin: 0; }
+.stage .segment button{ flex: 0 1 auto; min-width: 150px; }
+.facts{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 36px; margin: 0 0 44px; }
+.facts div{ padding-top: 14px; border-top: 3px solid var(--pale); }
+.facts dt{ color: var(--soft); font-size: 15px; }
+.facts dd{ margin: 4px 0 0; font-size: 17px; line-height: 1.35; }
+.inference{ margin-top: 30px; padding: 24px 28px; background: var(--mist); border-radius: 8px; }
+.inference h4{ color: var(--teal); }
+.inference p{ max-width: 56em; margin-top: 8px; font-size: 17px; }
+.fig{ background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; color: #3d4452; }
+.zoom{ display: block; width: 100%; padding: 14px; border: 0; background: none; cursor: zoom-in; }
+/* figures are shown a little softer on the page; the viewer shows their own colours */
+.zoom img{ width: 100%; filter: saturate(.55) opacity(.74); }
+.fig figcaption{ padding: 0 18px 16px; color: #5f6675; font-size: 15px; line-height: 1.4; }
+.table{ overflow-x: auto; }
+.table table{ width: 100%; min-width: 480px; border-collapse: collapse; background: var(--card); font-size: 16px; font-variant-numeric: tabular-nums; }
+.table table:not(:has(th:nth-child(4))){ min-width: 0; }
+.cap{ margin-bottom: 12px; color: var(--soft); font-size: 16px; line-height: 1.4; }
+.table th, .table td{ padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; line-height: 1.3; }
+.table th:first-child{ text-align: left; }
+.table thead th{ color: var(--soft); vertical-align: bottom; }
+.steps{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 56px; counter-reset: s; font-size: 17px; }
+.steps li{ position: relative; padding-left: 46px; counter-increment: s; }
+.steps li::before{ content: counter(s); position: absolute; left: 0; top: -4px; color: var(--hot); font-size: 24px; line-height: 1.2; }
+.two{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 90px); }
+.two h2{ margin-bottom: 22px; font-size: clamp(23px, 2.16vw, 28px); }
+.advice{ display: grid; gap: 14px; font-size: 17px; }
+.advice li{ padding-left: 20px; border-left: 3px solid var(--teal); }
+.limits{ font-size: 17px; }
+.next{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+.next a{ padding: 22px 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--tint); text-decoration: none; transition: border-color .2s; }
+.next a:hover{ border-color: var(--teal); }
+.next a:last-child{ text-align: right; }
+.next span{ display: block; color: var(--soft); font-size: 15px; }
+.next strong{ font-size: 18px; line-height: 1.25; }
+.viewer-body{ background: #fff; }
+@media(max-width: 1080px){ .bar .wrap{ justify-content: space-between; } }
+@media(max-width: 800px){
+  .facts{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage .segment button{ flex: 1 1 40%; min-width: 0; }
+  .media, .steps, .two{ grid-template-columns: minmax(0, 1fr); }
+  .zoom{ padding: 8px; }
+}
+@media(max-width: 520px){ .next{ grid-template-columns: minmax(0, 1fr); } .next a:last-child{ text-align: left; } .study-lead{ font-size: 17px; } }
