@@ -5,7 +5,7 @@
   const MAPS = { roads: "Road network", condition: "Road condition", core: "Core roads", crossings: "Crossings", water: "Waterways" };
   const PLANS = {
     kaliganj: {
-      name: "Kaliganj", place: "Satkhira District, 12 unions, 305,495 people in 2022",
+      name: "Kaliganj", icon: "plan-road", place: "Satkhira District, 12 unions, 305,495 people in 2022",
       vision: "People in all twelve unions should be able to reach schools, healthcare, markets, the bus terminal and the river ghats safely and affordably throughout the year.",
       figures: [["1,648 km", "of roads surveyed"], ["77.7%", "in poor or critical condition"], ["416", "bamboo bridges among 1,266 crossings"]],
       say: "The regional highway R767 carries the through traffic, and 73.8% of it needs repair. The plan puts repair of the existing network first, adds three core links and joins buses, para-transit and boats around the bus terminal and Nazimganj.",
@@ -29,7 +29,7 @@
         ["Ratanpur", 148.54, 41.0, 16, "The Raipur–Noornagar link; Dudli–Ratanpur and Ratanpur–Bagmari repair; Dulabala box culvert; drainage and street lighting."],
         ["Tarali", 135.61, 42.8, 84, "Bus terminal upgrading; Kaliganj–Uzirpur via Goalkhali; Tentulia sluice gate; bamboo bridge replacement; Tarali Bazar circulation and shrimp loading."]] },
     fakirhat: {
-      name: "Fakirhat", place: "Bagerhat District, 8 unions, 159,019 people in 2022",
+      name: "Fakirhat", icon: "plan-rail", place: "Bagerhat District, 8 unions, 159,019 people in 2022",
       vision: "People in all eight unions should be able to reach schools, healthcare, markets, bus stands and Katakhali station safely and affordably throughout the year.",
       figures: [["1,112 km", "of roads and paths surveyed"], ["68.3%", "in poor or critical condition"], ["395", "bamboo bridges among 1,185 crossings"]],
       say: "The highways have no poor or critical length, but the village network does. The plan starts with local repair, suggests two core links and joins road and rail at Katakhali.",
@@ -49,7 +49,7 @@
         ["Piljanga", 165.45, 40.7, 46, "Nowapara More junction; the Piljanga–Bahirdia and Piljanga–Upazila HQ corridors; drainage and earthen road improvement."],
         ["Subhadia", 137.10, 48.4, 146, "A bamboo bridge replacement programme; Subhadia UP–Chulkati repair; drainage and sluice maintenance; village road upgrading and street lighting."]] },
     dumki: {
-      name: "Dumki", place: "Patuakhali District, 5 unions, 81,839 people in 2022",
+      name: "Dumki", icon: "plan-water", place: "Patuakhali District, 5 unions, 81,839 people in 2022",
       vision: "People in all five unions should be able to reach schools, healthcare, markets and river crossings safely and affordably throughout the year.",
       figures: [["513 km", "of roads surveyed"], ["73.2%", "in poor or critical condition"], ["120", "bamboo bridges among 613 crossings"]],
       say: "Dumki lies about 0.98 m above sea level among tidal rivers. The plan ties roads to the ghats, with Boga as the main hub, and asks for roads and crossings that keep water moving.",
@@ -68,6 +68,7 @@
   const segment = (options, on, pick) => el("div", "segment", ...options.map(([key, name]) => {
     const b = el("button", "", name); b.type = "button"; b.setAttribute("aria-pressed", key === on); b.addEventListener("click", () => pick(key)); return b;
   }));
+  const emblem = name => { const i = el("img", "emblem"); i.src = new URL("../../home/icons/" + name + ".svg", BASE).href; i.alt = ""; i.width = i.height = 96; return i; };
   const figures = list => el("div", "figures", ...list.map(([a, b]) => el("div", "", el("strong", "", a), el("span", "", b))));
 
   document.querySelectorAll("[data-plans]").forEach(box => {
@@ -100,13 +101,15 @@
     function draw(){
       const p = PLANS[who];
       if(!p.maps[map]) map = "core";
-      names.replaceChildren(segment(Object.entries(PLANS).map(([k, v]) => [k, v.name]), who, k => { who = k; union = 0; draw(); }));
+      const row = segment(Object.entries(PLANS).map(([k, v]) => [k, v.name]), who, k => { who = k; union = 0; draw(); });
+      row.classList.add("plan-names"); [...row.children].forEach((b, i) => b.prepend(emblem(Object.values(PLANS)[i].icon)));
+      names.replaceChildren(row);
       picks.replaceChildren(segment(Object.keys(p.maps).map(k => [k, MAPS[k]]), map, k => { map = k; draw(); }));
       [img.width, img.height] = who === "kaliganj" ? [1708, 2100] : [2200, 1500];
       img.src = BASE + `${who}-${map}.webp`; img.alt = `${MAPS[map]} of ${p.name} Upazila`;
       zoom.setAttribute("aria-label", `Enlarge: ${img.alt}`);
       cap.textContent = p.maps[map];
-      const kids = [el("div", "", el("h3", "", p.name + " Upazila"), el("p", "note", p.place)), figures(p.figures), el("p", "", p.say)];
+      const kids = [el("div", "with-emblem", emblem(p.icon), el("div", "", el("h3", "", p.name + " Upazila"), el("p", "note", p.place))), figures(p.figures), el("p", "", p.say)];
       if(full){
         const bars = el("dl", "bars", ...p.condition.map(([n, v]) => { const i = el("i"); i.style.width = v + "%"; return el("div", v >= 50 ? "on" : "", el("dt", "", n), el("dd", "", i), el("dd", "", v ? v.toFixed(1) + "%" : "0%")); }));
         kids.push(el("div", "", el("h4", "", "Length in poor or critical condition"), bars), el("blockquote", "", "“" + p.vision + "”"));

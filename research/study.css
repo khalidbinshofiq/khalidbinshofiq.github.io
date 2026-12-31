@@ -1,6 +1,7 @@
 /* Research pages. Loaded after home/home.css, which holds the colours, bars, buttons and viewer. */
 .study-hero{ border-bottom: 1px solid var(--line); padding: clamp(40px, 6vw, 84px) 0 clamp(36px, 5vw, 64px); background: var(--mist); }
 .study-hero h1{ max-width: 23em; font-size: clamp(26px, 2.95vw, 39px); letter-spacing: -.02em; line-height: 1.1; }
+.study-hero .emblem{ width: 88px; height: 88px; margin-bottom: 22px; }
 .by{ margin-top: 18px; color: var(--mist-soft); font-size: 16.5px; }
 .study-lead{ max-width: 40em; margin: 22px 0 34px; color: var(--mist-soft); font-size: 18px; line-height: 1.45; }
 .study-hero .figures{ gap: 22px 40px; }
