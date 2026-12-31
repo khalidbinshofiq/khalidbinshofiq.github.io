@@ -5,7 +5,8 @@
 <title>Bangladesh Cyclone Tower</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400&display=swap">
+<link rel="stylesheet" href="../fonts/times.css">
 <style>
   :root {
     color-scheme: dark;
@@ -17,10 +18,10 @@
     --death: #ff7a68;
     --btn: #e8f1f8; --btn-ink: #06101a;
     --paper: #0e141b; --paper-hover: #16202a;
-    --cond: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
-    --sans: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-    --bn: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif;
+    --cond: "Site Times", "Times New Roman", Times, serif;
+    --sans: "Site Times", "Times New Roman", Times, serif;
+    --mono: "Site Times", "Times New Roman", Times, serif;
+    --bn: "Site Times", "Times New Roman", "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif;
   }
   [hidden] { display: none !important; }
   html, body { height: 100%; }
@@ -334,7 +335,7 @@ const DATA = {"storms":[{"sid":"1877135N10083","season":1877,"name":"","start":"
     c.strokeStyle = "rgba(150,195,235,0.07)"; c.lineWidth = 1.2;
     for (let lo = Math.ceil(B[0] / 5) * 5; lo <= B[2]; lo += 5) { c.beginPath(); c.moveTo(px(lo), 0); c.lineTo(px(lo), ch); c.stroke(); }
     for (let la = Math.ceil(B[1] / 5) * 5; la <= B[3]; la += 5) { c.beginPath(); c.moveTo(0, py(la)); c.lineTo(cw, py(la)); c.stroke(); }
-    c.fillStyle = "rgba(150,195,235,0.32)"; c.font = "500 17px 'IBM Plex Mono', monospace";
+    c.fillStyle = "rgba(150,195,235,0.32)"; c.font = "500 17px 'Site Times', 'Times New Roman', Times, serif";
     for (let la = Math.ceil(B[1] / 5) * 5; la <= B[3]; la += 5) c.fillText(`${la}°N`, px(B[0]) + 10, py(la) - 7);
     for (let lo = Math.ceil(B[0] / 5) * 5; lo < B[2]; lo += 5) c.fillText(`${lo}°E`, px(lo) + 7, ch - 12);
     const ring = flat => { for (let i = 0; i < flat.length; i += 2) { const x = px(flat[i]), y = py(flat[i + 1]); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); };
