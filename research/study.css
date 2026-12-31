@@ -1,5 +1,5 @@
 /* Research pages. Loaded after home/home.css, which holds the colours, bars, buttons and viewer. */
-.study-hero{ padding: clamp(40px, 6vw, 84px) 0 clamp(36px, 5vw, 64px); background: var(--mist); }
+.study-hero{ border-bottom: 1px solid var(--line); padding: clamp(40px, 6vw, 84px) 0 clamp(36px, 5vw, 64px); background: var(--mist); }
 .study-hero h1{ max-width: 23em; font-size: clamp(26px, 2.95vw, 39px); letter-spacing: -.02em; line-height: 1.1; }
 .by{ margin-top: 18px; color: var(--mist-soft); font-size: 16.5px; }
 .study-lead{ max-width: 40em; margin: 22px 0 34px; color: var(--mist-soft); font-size: 18px; line-height: 1.45; }
@@ -23,14 +23,13 @@
 .facts div{ padding-top: 14px; border-top: 3px solid var(--pale); }
 .facts dt{ color: var(--soft); font-size: 15px; }
 .facts dd{ margin: 4px 0 0; font-size: 17px; line-height: 1.35; }
-.inference{ margin-top: 30px; padding: 24px 28px; background: var(--mist); border-radius: 8px; }
+.inference{ margin-top: 30px; padding: 24px 28px; background: var(--tint); border: 1px solid var(--line); border-radius: 8px; }
 .inference h4{ color: var(--teal); }
 .inference p{ max-width: 56em; margin-top: 8px; font-size: 17px; }
-.fig{ background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; color: #3d4452; }
+.fig{ background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; color: #22262b; }
 .zoom{ display: block; width: 100%; padding: 14px; border: 0; background: none; cursor: zoom-in; }
-/* figures are shown a little softer on the page; the viewer shows their own colours */
-.zoom img{ width: 100%; filter: saturate(.55) opacity(.74); }
-.fig figcaption{ padding: 0 18px 16px; color: #5f6675; font-size: 15px; line-height: 1.4; }
+.zoom img{ width: 100%; }
+.fig figcaption{ padding: 0 18px 16px; color: #5a6169; font-size: 15px; line-height: 1.4; }
 .table{ overflow-x: auto; }
 .table table{ width: 100%; min-width: 480px; border-collapse: collapse; background: var(--card); font-size: 16px; font-variant-numeric: tabular-nums; }
 .table table:not(:has(th:nth-child(4))){ min-width: 0; }
