@@ -198,32 +198,6 @@
   document.addEventListener("visibilitychange", syncVideos);
   layout(false);
 
-  /* ---------- Studios ---------- */
-  const studios = all(".ac-card"), field = $("projectSearch"), moreStudios = $("showProjectsBtn");
-  let topic = "all", allStudios = false;
-  function filterStudios(){
-    const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const filtering = words.length > 0 || topic !== "all";
-    $("academicGrid").classList.toggle("is-filtered", filtering);
-    $("academicGrid").classList.toggle("is-expanded", allStudios);
-    let count = 0;
-    studios.forEach(s => {
-      s.hidden = !((topic === "all" || s.dataset.cats.split(" ").includes(topic)) && words.every(w => s.dataset.search.includes(w)));
-      if(!s.hidden) count++;
-    });
-    $("acEmpty").hidden = count > 0;
-    moreStudios.hidden = filtering;
-    moreStudios.textContent = allStudios ? "Show fewer" : `Show all ${studios.length} studios`;
-    moreStudios.setAttribute("aria-expanded", allStudios);
-  }
-  field.addEventListener("input", filterStudios);
-  useChips($("acFilters"), key => { topic = key; filterStudios(); });
-  moreStudios.addEventListener("click", () => {
-    allStudios = !allStudios; filterStudios();
-    if(!allStudios) $("academic-projects").scrollIntoView();
-  });
-  filterStudios();
-
   /* ---------- Copy email ---------- */
   $("copyEmail").addEventListener("click", async e => {
     const button = e.currentTarget, mail = document.querySelector(".mail");
@@ -251,7 +225,10 @@
     { title: "Fakirhat transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#fakirhat" },
     { title: "Kaliganj transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#kaliganj" },
     { title: "Dumki transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#dumki" },
-    ...studios.map(s => ({ title: s.dataset.title, info: "Studio · " + s.dataset.desc, more: s.dataset.search, go: s.dataset.link })),
+    ...all(".ac-item").map(li => {
+      const link = li.querySelector("a");
+      return { title: link.textContent, info: "Academic project · " + li.querySelector("p:last-child").textContent, more: li.textContent + " " + link.getAttribute("href"), go: link.getAttribute("href") };
+    }),
     ...[["Education", "education"], ["Undergraduate thesis", "thesis"], ["Awards and certificates", "achievements"], ["IELTS 7.0", "IELTS"], ["Contact", "contact"]].map(([title, id]) => ({ title, info: "On this page", go: "#" + id })),
     ...all(".tool").map(t => ({ title: t.textContent.trim(), info: "Tool", go: "#skills-badges" }))
   ];
