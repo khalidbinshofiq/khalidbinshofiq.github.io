@@ -1,0 +1,49 @@
+/* Drone mapping: the step rail, the pictures and the 3D view. Colours come from home.css. */
+.dr-rail{ display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
+.dr-rail button{ display: flex; flex-direction: column; padding: 6px 6px 12px; border: 0; border-bottom: 4px solid var(--line); background: none; text-align: left; line-height: 1.2; transition: background .18s, border-color .18s; }
+.dr-rail img{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.dr-rail b{ display: block; color: var(--soft); font-size: 14.5px; font-weight: 400; }
+.dr-rail strong{ display: block; font-size: 16px; }
+.dr-rail button:hover{ background: var(--tint); }
+.dr-rail .past{ border-color: var(--sea); }
+.dr-rail [aria-selected="true"]{ border-color: var(--hot); background: var(--tint); }
+.dr-step{ display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; padding-top: 32px; }
+.dr-show .swipe{ max-width: none; border-radius: 8px; }
+.dr-show .swipe img, .dr-plain img{ display: block; width: 100%; height: auto; aspect-ratio: var(--shape); object-fit: contain; background: #fff; }
+.dr-plain{ display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; animation: show .35s ease; }
+.dr-show .segment button{ font-size: 15.5px; }
+.dr-under{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; margin-top: 14px; min-height: 46px; color: var(--soft); font-size: 14.5px; }
+.dr-scale{ flex: 0 0 9%; min-width: 58px; border: solid var(--soft); border-width: 0 1.5px 1.5px; height: 9px; margin-top: 6px; }
+.dr-scale span{ display: block; margin-top: 12px; text-align: center; white-space: nowrap; }
+.dr-ramp{ flex: 1 1 240px; max-width: 420px; }
+.dr-ramp i{ display: block; height: 14px; border-radius: 3px; background: linear-gradient(90deg, #3032dc, #30dcdc 25%, #32dc32 50%, #dcdc32 75%, #dc3030); }
+.dr-ramp.flip i{ background: linear-gradient(270deg, #3032dc, #30dcdc 25%, #32dc32 50%, #dcdc32 75%, #dc3030); }
+.dr-ramp p{ position: relative; height: 22px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.dr-ramp span{ position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.dr-ramp span:first-child{ transform: none; } .dr-ramp span:last-child{ transform: translateX(-100%); }
+.dr-side{ display: grid; gap: 20px; }
+.dr-side h3{ font-size: clamp(23px, 2.2vw, 28px); }
+.dr-side p{ font-size: 17px; }
+.dr-side .actions .button{ flex: 1 1 auto; }
+.dr-3d{ margin-top: clamp(52px, 6vw, 84px); padding-top: clamp(44px, 5vw, 68px); border-top: 1px solid var(--line); }
+.dr-3d .head{ margin-bottom: 20px; } .dr-3d .head h3{ font-size: clamp(23px, 2.2vw, 28px); }
+.dr-3d canvas{ display: block; width: 100%; height: clamp(300px, 41vw, 540px); cursor: grab; touch-action: pan-y; }
+.dr-3d canvas:active{ cursor: grabbing; }
+.dr-tools{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto; gap: 16px 32px; align-items: center; margin-top: 12px; }
+.dr-tools .segment{ margin: 0; }
+.dr-morph{ display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; font-size: 15px; line-height: 1.2; }
+.dr-morph input{ width: 100%; height: 30px; margin: 0; accent-color: var(--clay); cursor: pointer; }
+.dr-morph span:last-child{ text-align: right; }
+@media(max-width: 1080px){
+  .dr-rail{ grid-template-columns: repeat(8, 150px); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; }
+  .dr-rail button{ scroll-snap-align: start; }
+  .dr-tools{ grid-template-columns: minmax(0, 1fr); }
+}
+@media(max-width: 900px){
+  .dr-step{ grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+  .dr-3d canvas{ height: min(66vw, 460px); }
+}
+@media(max-width: 620px){
+  .dr-show .segment{ flex-wrap: wrap; gap: 8px; }
+  .dr-show .segment button, .dr-show .segment button + button{ flex: 1 1 40%; border: 1.5px solid var(--teal); }
+}

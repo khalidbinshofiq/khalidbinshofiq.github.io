@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="fonts/times.css">
   <link rel="stylesheet" href="home/home.css">
   <link rel="stylesheet" href="home/plans.css">
+  <link rel="stylesheet" href="home/drone.css">
 </head>
 <body>
   <a class="skip" href="#current-research">Skip to the research</a>
@@ -17,7 +18,7 @@
   <header class="bar">
     <div class="wrap">
       <a class="brand" href="#home">Khalid-Bin-Shofiq</a>
-      <nav id="nav" aria-label="Main"><a href="#current-research">Research</a><a href="#recent-projects">Projects</a><a href="#professional-experience">Experience</a><a href="#academic-projects">Studios</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav id="nav" aria-label="Main"><a href="#current-research">Research</a><a href="#recent-projects">Projects</a><a href="#drone-mapping">Drone maps</a><a href="#professional-experience">Experience</a><a href="#academic-projects">Studios</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       <div class="bar-actions">
         <button type="button" id="searchBtn">Search</button>
         <button type="button" id="themeToggle">Dark</button>
@@ -160,6 +161,27 @@
         <div class="chips" id="pgFilters" aria-label="Filter projects"></div>
         <div class="pg-grid" id="pgGrid"></div>
         <div class="more"><button class="button" id="pgMore" type="button" aria-controls="pgGrid" aria-expanded="false">Show all projects</button></div>
+      </div>
+    </section>
+
+    <!-- ============ DRONE MAPPING: steps and 3D view come from home/drone.js ============ -->
+    <section class="band" id="drone-mapping">
+      <div class="wrap">
+        <header class="head">
+          <h2>From drone photos to maps</h2>
+          <p>How I prepared an orthophoto, a DSM and a DTM from 586 drone photos in Agisoft Metashape. Follow the eight steps, then see the result in 3D.</p>
+        </header>
+        <div id="droneSteps"></div>
+        <div class="dr-3d" id="drone3d">
+          <div class="head"><h3>Take the buildings away</h3><p>The DSM includes roofs and trees. The DTM is only the ground. Move the slider to go from one to the other, and drag the model to turn it.</p></div>
+          <canvas tabindex="0" role="img" aria-label="3D model of the mapped area. Drag or use the arrow keys to turn it."></canvas>
+          <div class="dr-tools">
+            <div class="segment" role="group" aria-label="Picture on the model"><button type="button" data-coat="0" aria-pressed="true">Orthophoto</button><button type="button" data-coat="1" aria-pressed="false">DSM</button><button type="button" data-coat="2" aria-pressed="false">DTM</button></div>
+            <label class="dr-morph"><span>Surface<br>(DSM)</span><input type="range" min="0" max="100" value="0" aria-label="From surface to bare ground"><span>Ground<br>(DTM)</span></label>
+            <div class="town-buttons"><button type="button" data-play>Remove the buildings</button><button type="button" data-near="1.25" aria-label="Zoom in">+</button><button type="button" data-near="0.8" aria-label="Zoom out">−</button></div>
+          </div>
+          <p class="note">Heights are read back from the colors of my DSM and DTM pictures, so they are approximate. Height and distance are drawn at the same scale.</p>
+        </div>
       </div>
     </section>
 
@@ -470,6 +492,7 @@
   <script src="home/home.js"></script>
   <script src="home/widgets.js"></script>
   <script src="home/plans.js"></script>
+  <script src="home/drone.js"></script>
   <script src="home/town.js"></script>
 </body>
 </html>
