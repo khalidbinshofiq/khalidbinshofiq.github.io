@@ -28,37 +28,35 @@
   </header>
 
   <main>
-    <!-- ============ HERO: name + 3D town (home/town.js) ============ -->
+    <!-- ============ HERO: the town fills the whole first screen (home/town.js) ============ -->
     <section class="hero" id="home">
-      <div class="wrap">
-        <div class="hero-text">
-          <img class="portrait" src="home/khalid.webp" width="640" height="640" alt="Portrait of Khalid-Bin-Shofiq">
-          <h1>Khalid-Bin-Shofiq</h1>
-          <p class="role">Urban &amp; Regional Planner</p>
-          <p class="lead">I study how towns in Bangladesh grow, flood and move, using maps, satellite images and machine learning.</p>
-          <div class="actions">
-            <a class="button primary" href="#current-research">See my research</a>
-            <a class="button" href="#recent-projects">Explore the maps</a>
-          </div>
+      <div class="town" id="town">
+        <img class="town-fallback" src="research/final/kaliganj-2034.webp" alt="Map of Kaliganj with built-up land highlighted" width="1100" height="1152">
+        <canvas id="townCanvas" tabindex="0" role="img" aria-label="3D model of Kaliganj, Bangladesh. Raised columns are built-up land. Drag or use the arrow keys to turn it."></canvas>
+        <div class="town-tip" id="townTip" hidden></div>
+      </div>
+      <div class="hero-text">
+        <img class="portrait" src="home/khalid.webp" width="640" height="640" alt="Portrait of Khalid-Bin-Shofiq">
+        <h1>Khalid-Bin-Shofiq</h1>
+        <p class="role">Urban &amp; Regional Planner</p>
+        <p class="lead">I study how towns in Bangladesh grow, flood and move, using maps, satellite images and machine learning.</p>
+        <div class="actions">
+          <a class="button primary" href="#current-research">See my research</a>
+          <a class="button" href="#recent-projects">Explore the maps</a>
         </div>
-        <div class="town" id="town">
-          <img class="town-fallback" src="research/final/kaliganj-2034.webp" alt="Map of Kaliganj with built-up land highlighted" width="1100" height="1152">
-          <canvas id="townCanvas" tabindex="0" role="img" aria-label="3D model of Kaliganj, Bangladesh. Raised columns are built-up land. Drag or use the arrow keys to turn it."></canvas>
-          <div class="town-tip" id="townTip" hidden></div>
-          <div class="town-panel" id="townControls">
-            <p class="town-label" id="townLabel"><b>2034</b><strong>+1.10 km²</strong><span>more built-up land by 2034, if recent growth continues</span></p>
-            <div class="town-slider">
-              <input type="range" id="townYear" min="2004" max="2034" value="2034" step="1" aria-label="Year">
-              <div class="ticks" aria-hidden="true"><span>2004</span><span>2014</span><span>2024</span><span>2034</span></div>
-            </div>
-            <div class="town-buttons">
-              <button type="button" id="townPlay">Play growth</button>
-              <button type="button" data-zoom="1.25" aria-label="Zoom in">+</button>
-              <button type="button" data-zoom="0.8" aria-label="Zoom out">−</button>
-            </div>
-          </div>
-          <p class="town-note">Kaliganj, Bangladesh, simplified from the maps in <a href="research/LULC_Prediction.html">my study</a>. Raised columns are built-up land. Heights show how built up each cell is, not building height. Years between the four maps are blended. Drag to turn.</p>
+      </div>
+      <div class="town-panel" id="townControls">
+        <p class="town-label" id="townLabel"><b>2034</b><strong>+1.10 km²</strong><span>more built-up land by 2034, if recent growth continues</span></p>
+        <div class="town-slider">
+          <input type="range" id="townYear" min="2004" max="2034" value="2034" step="1" aria-label="Year">
+          <div class="ticks" aria-hidden="true"><span>2004</span><span>2014</span><span>2024</span><span>2034</span></div>
         </div>
+        <div class="town-buttons">
+          <button type="button" id="townPlay">Play growth</button>
+          <button type="button" data-zoom="1.25" aria-label="Zoom in">+</button>
+          <button type="button" data-zoom="0.8" aria-label="Zoom out">−</button>
+        </div>
+        <p class="town-note">Kaliganj, Bangladesh, simplified from the maps in <a href="research/LULC_Prediction.html">my study</a>. Column height shows how built up each cell is, not building height. Years between the four maps are blended. The pale land around the town is only a backdrop. Drag to turn.</p>
       </div>
     </section>
 
