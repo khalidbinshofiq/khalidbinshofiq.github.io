@@ -18,7 +18,7 @@
   <header class="bar">
     <div class="wrap">
       <a class="brand" href="#home">Khalid-Bin-Shofiq</a>
-      <nav id="nav" aria-label="Main"><a href="#current-research">Research</a><a href="#recent-projects">Projects</a><a href="#drone-mapping">Drone maps</a><a href="#professional-experience">Experience</a><a href="#academic-projects">Studios</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav id="nav" aria-label="Main"><a href="#current-research">Research</a><a href="#recent-projects">Projects</a><a href="#drone-mapping">Drone maps</a><a href="#professional-experience">Experience</a><a href="#academic-projects">Academics</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       <div class="bar-actions">
         <button type="button" id="searchBtn">Search</button>
         <button type="button" id="themeToggle">Dark</button>
@@ -219,191 +219,164 @@
       </div>
     </section>
 
-    <!-- ============ STUDIOS: one page each in Academic/<Studio>/ ============ -->
-    <section class="band tint" id="academic-projects">
+    <!-- ============ ACADEMIC PROJECTS: grouped by question, full work in Academic/<Studio>/ ============ -->
+    <section class="band" id="academic-projects">
       <div class="wrap">
         <header class="head">
-          <h2>Academic studios</h2>
-          <p>Twelve studios from my Bachelor of Urban &amp; Regional Planning at BUET, with 23 projects and 132 figures.</p>
+          <h2>Academic projects</h2>
+          <p>Studio work from my Bachelor of Urban &amp; Regional Planning at BUET, much of it done in groups. It is arranged by the question each project asked, with what we found.</p>
         </header>
-        <div class="toolbar">
-          <input id="projectSearch" type="search" placeholder="Search by topic or method" autocomplete="off" aria-label="Search academic studios">
-          <div class="chips" id="acFilters"><button class="chip active" type="button" data-filter="all" aria-pressed="true">All <span class="n">12</span></button><button class="chip" type="button" data-filter="planning" aria-pressed="false">Planning &amp; Design <span class="n">7</span></button><button class="chip" type="button" data-filter="research" aria-pressed="false">Research &amp; Surveys <span class="n">3</span></button><button class="chip" type="button" data-filter="transport" aria-pressed="false">Transport <span class="n">2</span></button><button class="chip" type="button" data-filter="geo" aria-pressed="false">GIS &amp; Analysis <span class="n">4</span></button></div>
+        <div class="ac-themes">
+          <section class="ac-theme">
+            <figure class="ac-figure">
+              <figcaption>Growth in jobs, 2003 to 2013</figcaption>
+              <dl class="bars"><div><dt>Chuadanga</dt><dd><i style="width:100.0%"></i></dd><dd>291%</dd></div><div><dt>Rajshahi</dt><dd><i style="width:61.6%"></i></dd><dd>179%</dd></div><div><dt>Meherpur</dt><dd><i style="width:59.2%"></i></dd><dd>172%</dd></div><div><dt>Chapai Nawabganj</dt><dd><i style="width:56.0%"></i></dd><dd>163%</dd></div><div><dt>Naogaon</dt><dd><i style="width:53.5%"></i></dd><dd>156%</dd></div><div class="on"><dt>Bangladesh</dt><dd><i style="width:23.8%"></i></dd><dd>69%</dd></div><div><dt>Kushtia</dt><dd><i style="width:12.7%"></i></dd><dd>37%</dd></div></dl>
+              <p class="note">Total employment in six north-western districts, compared with the whole country.</p>
+            </figure>
+            <div class="ac-text">
+              <h3>Why do some districts move ahead of others?</h3>
+              <p class="ac-lead">Location, roads and trade links separate the leaders from the rest. A leading district can still be short of basic services: Dhaka ranks among the top three for human development, yet has too few schools for its population.</p>
+              <ul class="ac-list">
+              <li class="ac-item">
+                <h4><a href="Academic/Regional/index.html#project-1">Which districts gained jobs fastest?</a></h4>
+                <p>Five of the six districts grew faster than the country. Kushtia fell behind because its main sectors lost jobs, even though its location favours growth.</p>
+                <p class="ac-how">Shift-share analysis, six districts</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Regional/index.html#project-2">Where is human development highest and lowest?</a></h4>
+                <p>Dhaka, Gazipur and Feni come out on top. Kurigram, Jamalpur and Joypurhat come last, held back by poverty, disasters and few health facilities.</p>
+                <p class="ac-how">Human Development Index, 64 districts</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Regional/index.html#project-3">Are public facilities shared fairly?</a></h4>
+                <p>Health care is the least evenly spread, with a Gini index of 0.57 for private hospitals against 0.26 for primary schools. Dhaka, Gazipur and Narayanganj have many hospitals but too few schools.</p>
+                <p class="ac-how">Location quotient and Gini index, 64 districts</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Regional/index.html#project-4">Why does one border district draw people from further away?</a></h4>
+                <p>Chapai Nawabganj serves 2,141 km², more than its own area. Meherpur serves 415 km² of its 716. Rail, a working river and a highway to India make the difference.</p>
+                <p class="ac-how">Reilly’s law of retail gravitation, two districts</p>
+              </li>
+              </ul>
+            </div>
+          </section>
+          <section class="ac-theme">
+            <figure class="ac-figure">
+              <figcaption>Traffic around one school in Malibagh, Dhaka</figcaption>
+              <table class="ac-los"><thead><tr><th scope="col">Road</th><th scope="col">8:00</th><th scope="col">8:45</th><th scope="col">12:00</th><th scope="col">12:30</th></tr></thead><tbody><tr><th scope="row">Chowdhury Para Road, past the school</th><td class="los-f">F</td><td class="los-f">F</td><td class="los-f">F</td><td class="los-f">F</td></tr><tr><th scope="row">DIT Road, southbound</th><td class="los-e">E</td><td class="los-f">F</td><td class="los-e">E</td><td class="los-f">F</td></tr><tr><th scope="row">Shaheed Baki Road, southbound</th><td class="los-b">B</td><td class="los-b">B</td><td class="los-d">D</td><td class="los-b">B</td></tr><tr><th scope="row">Chowdhury Para to Matir Masjid Road</th><td class="los-a">A</td><td class="los-b">B</td><td class="los-a">A</td><td class="los-a">A</td></tr></tbody></table>
+              <p class="note">Level of service at four times on a school day, from A (free flow) to F (jammed). Field survey, 2023.</p>
+            </figure>
+            <div class="ac-text">
+              <h3>What makes everyday travel hard?</h3>
+              <p class="ac-lead">Often it is the last stretch: a school gate, a ramp that is too steep, a broken footpath. In the school’s case, moving the drop-off point could take cars off the blocked road.</p>
+              <ul class="ac-list">
+              <li class="ac-item">
+                <h4><a href="Academic/Transportation/index.html#project-1">How much traffic does a large school cause?</a></h4>
+                <p>The road past the school failed at every count while the next road stayed nearly free. We proposed moving car drop-off to that quieter road.</p>
+                <p class="ac-how">Traffic and pedestrian counts, interviews; South Point School and College</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Transportation/index.html#project-2">Can a wheelchair user cross the BUET campus?</a></h4>
+                <p>Not without help. The ramps we measured were steeper than the 1:12 standard, one as steep as 1:5.5, and washrooms and road surfaces were further barriers.</p>
+                <p class="ac-how">Accessibility audit on four campus routes</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/GIS/index.html#project-1">How fast can fire crews reach Dhaka’s main hospitals?</a></h4>
+                <p>In 23.5 minutes on average, by the shortest road route. Stations are spread apart, but their service areas still leave parts of the city uncovered.</p>
+                <p class="ac-how">Network analysis in ArcMap</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Transportation/index.html#project-4">When is the best time to travel before Eid?</a></h4>
+                <p>Around midnight. Dhaka to Rajshahi averaged 5&nbsp;h 48&nbsp;min then, against 6&nbsp;h 23&nbsp;min at 4&nbsp;pm. After Eid there was no clear pattern.</p>
+                <p class="ac-how">Google Maps journey times, June and July 2023</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Transportation/index.html#project-3">Why do people choose a rickshaw, a bus or their feet?</a></h4>
+                <p>Mostly what is available and what it costs. Each choice had its price in comfort or safety, from broken footpaths to boarding a moving bus.</p>
+                <p class="ac-how">One trip across Dhaka, recorded leg by leg</p>
+              </li>
+              </ul>
+            </div>
+          </section>
+          <section class="ac-theme">
+            <figure class="ac-figure">
+              <figcaption>Agargaon MRT station, existing and proposed</figcaption>
+              <div data-widget="agargaon"></div>
+              <ul class="key"><li><i style="background:#ffd37f"></i>Homes</li><li><i style="background:#ff00c5"></i>Mixed use</li><li><i style="background:#444f89"></i>Commercial</li><li><i style="background:#ffbebe"></i>Institutions</li><li><i style="background:#e8beff"></i>Education</li><li><i style="background:#aef0ae"></i>Park (proposed) or farmland</li><li><i style="background:#722400"></i>Restricted</li><li><i style="background:#e60000"></i>Public space</li></ul>
+              <p class="note">Slide to compare land use within 500 m of the station.</p>
+            </figure>
+            <div class="ac-text">
+              <h3>How should a place be laid out?</h3>
+              <p class="ac-lead">Each answer starts from what is already on the ground. Around a station that means more mixed use and a park. Beside a river it means giving land back to the water.</p>
+              <ul class="ac-list">
+              <li class="ac-item">
+                <h4><a href="Academic/Urban/index.html#project-1">What should grow around a metro station?</a></h4>
+                <p>Homes, shops and mixed use close to the station, and parks raised from nothing to 21% of the land. In our survey, 88% of residents wanted the Old Airport turned into open space.</p>
+                <p class="ac-how">Land use survey and transit-oriented plan, Agargaon</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/GIS/index.html#project-2">Where should a new health centre go?</a></h4>
+                <p>Mainly in the south-east of Ward 73, where the land is close to roads and shops but away from schools and existing health centres.</p>
+                <p class="ac-how">Multi-criteria suitability analysis, Dhaka</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Site/index.html">Can 60,000 people fit in one neighbourhood with enough services?</a></h4>
+                <p>Almost. Nine of the twelve types of facility meet the 2015 land rules. Playgrounds, parks and religious places fall short by 2 to 3%.</p>
+                <p class="ac-how">Site plan, Annanya Residential Area, 171 acres</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Landscape/index.html">How can people and the Jamuna share a floodplain?</a></h4>
+                <p>By moving settlements, roads and the embankment off it in steps, and completing a planted buffer along its edge by 2050.</p>
+                <p class="ac-how">Landscape plan for 2025, 2035 and 2050</p>
+              </li>
+              </ul>
+            </div>
+          </section>
+          <section class="ac-theme">
+            <figure class="ac-figure">
+              <figcaption>How needed is it, out of 5?</figcaption>
+              <svg viewBox="24 76 720 406" role="img" aria-label="Average need for urban amenities out of 5, farmers and non-farmers: Education 4.09 and 4.28; Growth centres 3.98 and 4.10; Internet and ICT 3.57 and 3.81; Economic services 3.74 and 3.78; Community space 3.39 and 3.62" font-family="'Times New Roman', Tinos, serif" fill="currentColor"><circle cx="46" cy="102" r="12" fill="#2f8f4e"/><text x="68" y="112" font-size="30">Farmers</text><circle cx="212" cy="102" r="12" fill="#e0861a"/><text x="234" y="112" font-size="30">Non-farmers</text><path d="M423 150V432" stroke="#e2e4e7" stroke-width="2"/><text x="423" y="470" text-anchor="middle" fill="currentColor" font-size="28">3.5</text><path d="M610 150V432" stroke="#e2e4e7" stroke-width="2"/><text x="610" y="470" text-anchor="middle" fill="currentColor" font-size="28">4.0</text><text x="34" y="188" font-size="31">Education</text><path class="gap" d="M644 178H715" stroke="#c5cad0" stroke-width="8"/><circle cx="644" cy="178" r="13" fill="#2f8f4e"/><circle cx="715" cy="178" r="13" fill="#e0861a"/><text x="34" y="246" font-size="31">Growth centres</text><path class="gap" d="M603 236H648" stroke="#c5cad0" stroke-width="8"/><circle cx="603" cy="236" r="13" fill="#2f8f4e"/><circle cx="648" cy="236" r="13" fill="#e0861a"/><text x="34" y="304" font-size="31">Internet and ICT</text><path class="gap" d="M450 294H539" stroke="#c5cad0" stroke-width="8"/><circle cx="450" cy="294" r="13" fill="#2f8f4e"/><circle cx="539" cy="294" r="13" fill="#e0861a"/><text x="34" y="362" font-size="31">Economic services</text><path class="gap" d="M513 352H528" stroke="#c5cad0" stroke-width="8"/><circle cx="513" cy="352" r="13" fill="#2f8f4e"/><circle cx="528" cy="352" r="13" fill="#e0861a"/><text x="34" y="420" font-size="31">Community space</text><path class="gap" d="M382 410H468" stroke="#c5cad0" stroke-width="8"/><circle cx="382" cy="410" r="13" fill="#2f8f4e"/><circle cx="468" cy="410" r="13" fill="#e0861a"/></svg>
+              <p class="note">Average score from 452 people in rural areas of four divisions.</p>
+            </figure>
+            <div class="ac-text">
+              <h3>What do people say they need?</h3>
+              <p class="ac-lead">People asked for security and basic services where they already live. In the settlements and the market, the lack of a legal right to the place sat behind many of the other problems.</p>
+              <ul class="ac-list">
+              <li class="ac-item">
+                <h4><a href="Academic/Rural/index.html">Do farmers and non-farmers want the same services?</a></h4>
+                <p>Both want urban services in their villages. Non-farmers score each of these five higher, and the gap is widest for internet and community space.</p>
+                <p class="ac-how">Questionnaire, Kruskal–Wallis test, ordered logistic regression</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Urban/index.html#project-2">How do low-income residents want their housing improved?</a></h4>
+                <p>Upgrading where they live was the most common choice, at 42%. None of the groups preferred resettlement.</p>
+                <p class="ac-how">Group discussions in 12 settlements and a review of the Detailed Area Plan</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Participatory/index.html">What holds back an informal market?</a></h4>
+                <p>For vendors, short trading hours. For customers, rising prices. Both trace back to the lack of rules and tenure, which leaves vendors open to extortion and eviction.</p>
+                <p class="ac-how">Participatory appraisal, Iraqi Playground, Dhaka</p>
+              </li>
+              <li class="ac-item">
+                <h4><a href="Academic/Social/index.html">How did lockdown change a student’s day?</a></h4>
+                <p>Time online rose from 18% to 29% of the day and studying fell from 9% to 6%. Sleep and recreation both grew.</p>
+                <p class="ac-how">Online survey of 410 students, 2021</p>
+              </li>
+              </ul>
+            </div>
+          </section>
         </div>
-        <div class="ac-grid" id="academicGrid">
-            <article class="ac-card ac-lead" data-cats="planning"
-              data-title="Urban Planning Studio" data-desc="2 projects: Agargaon MRT · Slum improvement" data-link="Academic/Urban/index.html"
-              data-search="urban planning studio 2 projects: agargaon mrt · slum improvement two dhaka projects: a transit-oriented land use plan for the area around agargaon mrt station, and a policy review of where the detailed area plan (dap) could upgrade slums into low-income housing. transit-oriented development land use planning cycling &amp; walking affordable housing suitability analysis dap planning · design and policy">
-              <div class="ac-map"><div data-widget="agargaon"></div></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Planning · Design and policy</div>
-                <h3>Urban Planning Studio</h3>
-                <p class="ac-big">A transit-oriented land use plan for the 500 m around Agargaon MRT station in Dhaka.</p>
-                <p>Slide the map from the land use we found to the one we proposed: mixed use and shops near the station, and a large park in the east. The studio also covers slum improvement under the Detailed Area Plan.</p>
-                <ul class="key"><li><i style="background:#ffd37f"></i>Homes</li><li><i style="background:#ff00c5"></i>Mixed use</li><li><i style="background:#444f89"></i>Commercial</li><li><i style="background:#ffbebe"></i>Institutions</li><li><i style="background:#e8beff"></i>Education</li><li><i style="background:#aef0ae"></i>Park (proposed) or farmland</li><li><i style="background:#722400"></i>Restricted</li><li><i style="background:#e60000"></i>Public space</li></ul>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>2 projects</span><span>17 figures</span><span>2 PDFs</span></div>
-                  <a class="button" href="Academic/Urban/index.html">Open the studio</a>
-                </div>
-              </div>
-            </article>
-            <a class="ac-card ac-wide" href="Academic/Site/index.html" data-cats="planning"
-              data-title="Site &amp; Area Planning Studio" data-desc="Preparation of a Neighbourhood Plan of a Residential Area" data-link="Academic/Site/index.html"
-              data-search="site &amp; area planning studio preparation of a neighbourhood plan of a residential area a neighbourhood plan for annanya residential area: the layout, three subdivision patterns, plot sizes, and a check of community facilities against the prld (2015) standards. neighbourhood planning subdivision design plot sizing prld 2015 standards planning · site plan">
-              <div class="ac-cover"><img src="Academic/Site/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Planning · Site plan</div>
-                <h3>Site &amp; Area Planning Studio</h3>
-                <p>Preparation of a Neighbourhood Plan of a Residential Area</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>1 project</span><span>4 figures</span><span>2 PDFs</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card ac-wide" href="Academic/Regional/index.html" data-cats="planning geo"
-              data-title="Regional Planning Studio" data-desc="4 projects: Shift-share · HDI regions · Public facilities · Catchment areas" data-link="Academic/Regional/index.html"
-              data-search="regional planning studio 4 projects: shift-share · hdi regions · public facilities · catchment areas four district-level studies of regional development in bangladesh: economic structure through shift-share analysis, formal regions from the human development index, the spatial concentration of public facilities, and what shapes the catchment areas of two border districts. shift-share human development index location quotient gini index pearson correlation formal regionalization planning · regional analysis">
-              <div class="ac-cover"><img src="Academic/Regional/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Planning · Regional analysis</div>
-                <h3>Regional Planning Studio</h3>
-                <p>4 projects: Shift-share · HDI regions · Public facilities · Catchment areas</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>4 projects</span><span>27 figures</span><span>8 PDFs</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card" href="Academic/Participatory/index.html" data-cats="planning research"
-              data-title="Participatory Planning Studio" data-desc="A Study on Informal Market at the Local Level and the Role of Stakeholders" data-link="Academic/Participatory/index.html"
-              data-search="participatory planning studio a study on informal market at the local level and the role of stakeholders a participatory study of an informal market on iraqi playground, pilkhana road, in dhaka south city corporation: how the market changes through the day, week and year, what problems vendors and customers face, and who holds influence over it. participatory mapping field survey seasonal analysis problem ranking cause–effect analysis stakeholder analysis planning · field study">
-              <div class="ac-cover"><img src="Academic/Participatory/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Planning · Field study</div>
-                <h3>Participatory Planning Studio</h3>
-                <p>A Study on Informal Market at the Local Level and the Role of Stakeholders</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>1 project</span><span>15 figures</span><span>2 PDFs</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card" href="Academic/GIS/index.html" data-cats="geo"
-              data-title="GIS &amp; Remote Sensing Studio" data-desc="2 projects: Fire response · Health centre site" data-link="Academic/GIS/index.html"
-              data-search="gis &amp; remote sensing studio 2 projects: fire response · health centre site two arcmap projects: a network analysis of how quickly dhaka&#x27;s fire stations can reach tertiary hospitals in an emergency, and a multi-criteria suitability analysis to site a new health centre in ward 73. arcmap 10.8 network analysis service area shortest route modelbuilder suitability analysis gis · spatial analysis">
-              <div class="ac-cover"><img src="Academic/GIS/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">GIS · Spatial analysis</div>
-                <h3>GIS &amp; Remote Sensing Studio</h3>
-                <p>2 projects: Fire response · Health centre site</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>2 projects</span><span>6 figures</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card" href="Academic/Rural/index.html" data-cats="planning research"
-              data-title="Rural Planning Studio" data-desc="Exploring Variation in Farming and Non-Farming Communities&#x27; Perception on Urban Amenities in Rural Areas of Bangladesh" data-link="Academic/Rural/index.html"
-              data-search="rural planning studio exploring variation in farming and non-farming communities&#x27; perception on urban amenities in rural areas of bangladesh a survey of 452 farmers and non-farmers in rural dhaka, mymensingh, rajshahi and chittagong divisions on how they see urban amenities in their villages, and which socio-economic factors shape that view. questionnaire survey descriptive statistics kruskal–wallis test ordered logistic regression research · survey study">
-              <div class="ac-cover"><svg viewBox="0 0 800 500" role="img" aria-label="Average need for urban amenities out of 5, farmers and non-farmers: Education 4.09 and 4.28; Growth centres 3.98 and 4.10; Internet and ICT 3.57 and 3.81; Economic services 3.74 and 3.78; Community space 3.39 and 3.62" font-family="'Times New Roman', Tinos, serif" fill="#22262b"><rect width="800" height="500" fill="#fff"/><text x="34" y="58" font-size="35" font-weight="700">How needed is it, out of 5?</text><circle cx="46" cy="102" r="12" fill="#2f8f4e"/><text x="68" y="112" font-size="30">Farmers</text><circle cx="212" cy="102" r="12" fill="#e0861a"/><text x="234" y="112" font-size="30">Non-farmers</text><path d="M423 150V432" stroke="#e2e4e7" stroke-width="2"/><text x="423" y="470" text-anchor="middle" fill="#5a6169" font-size="28">3.5</text><path d="M610 150V432" stroke="#e2e4e7" stroke-width="2"/><text x="610" y="470" text-anchor="middle" fill="#5a6169" font-size="28">4.0</text><text x="34" y="188" font-size="31">Education</text><path class="gap" d="M644 178H715" stroke="#c5cad0" stroke-width="8"/><circle cx="644" cy="178" r="13" fill="#2f8f4e"/><circle cx="715" cy="178" r="13" fill="#e0861a"/><text x="34" y="246" font-size="31">Growth centres</text><path class="gap" d="M603 236H648" stroke="#c5cad0" stroke-width="8"/><circle cx="603" cy="236" r="13" fill="#2f8f4e"/><circle cx="648" cy="236" r="13" fill="#e0861a"/><text x="34" y="304" font-size="31">Internet and ICT</text><path class="gap" d="M450 294H539" stroke="#c5cad0" stroke-width="8"/><circle cx="450" cy="294" r="13" fill="#2f8f4e"/><circle cx="539" cy="294" r="13" fill="#e0861a"/><text x="34" y="362" font-size="31">Economic services</text><path class="gap" d="M513 352H528" stroke="#c5cad0" stroke-width="8"/><circle cx="513" cy="352" r="13" fill="#2f8f4e"/><circle cx="528" cy="352" r="13" fill="#e0861a"/><text x="34" y="420" font-size="31">Community space</text><path class="gap" d="M382 410H468" stroke="#c5cad0" stroke-width="8"/><circle cx="382" cy="410" r="13" fill="#2f8f4e"/><circle cx="468" cy="410" r="13" fill="#e0861a"/></svg></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Research · Survey study</div>
-                <h3>Rural Planning Studio</h3>
-                <p>Exploring Variation in Farming and Non-Farming Communities&#x27; Perception on Urban Amenities in Rural Areas of Bangladesh</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>452 respondents</span><span>5 figures</span><span>1 PDF</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card is-extra" href="Academic/Transportation/index.html" data-cats="transport"
-              data-title="Transportation Planning Studio" data-desc="4 projects: Traffic impact · Accessibility audit · Mode choice · Eid highways" data-link="Academic/Transportation/index.html"
-              data-search="transportation planning studio 4 projects: traffic impact · accessibility audit · mode choice · eid highways four transport studies: a traffic impact assessment of a school in dhaka, an accessibility and safety audit for persons with disabilities on the buet campus, a trip and mode-choice experience, and a look at highway traffic during the eid holidays. traffic impact assessment traffic count (pcu) level of service pedestrian count accessibility audit google maps traffic transport · four studies">
-              <div class="ac-cover"><img src="Academic/Transportation/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Transport · Four studies</div>
-                <h3>Transportation Planning Studio</h3>
-                <p>4 projects: Traffic impact · Accessibility audit · Mode choice · Eid highways</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>4 projects</span><span>26 figures</span><span>7 PDFs</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card is-extra" href="Academic/Landscape/index.html" data-cats="planning"
-              data-title="Landscape Planning Studio" data-desc="Landscape Planning of Jamuna River Basin" data-link="Academic/Landscape/index.html"
-              data-search="landscape planning studio landscape planning of jamuna river basin a landscape plan for a site in the jamuna river basin that pairs each ecological and land use issue with a strategy, and maps how settlements should change by 2025, 2035 and 2050. landscape planning floodplain conservation settlement planning green industry 2025–2050 horizon planning · design project">
-              <div class="ac-cover"><img src="Academic/Landscape/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Planning · Design project</div>
-                <h3>Landscape Planning Studio</h3>
-                <p>Landscape Planning of Jamuna River Basin</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>1 project</span><span>9 figures</span><span>1 PDF</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card is-extra" href="Academic/Project/index.html" data-cats="planning"
-              data-title="Project Planning Studio" data-desc="4 projects: Concept note · Terms of reference · Proposal · DPP" data-link="Academic/Project/index.html"
-              data-search="project planning studio 4 projects: concept note · terms of reference · proposal · dpp four planning documents written the way consultants and government agencies prepare them: a concept note, a terms of reference, a technical and financial proposal, and a development project proposal (dpp) for a new railway corridor. concept note terms of reference technical &amp; financial proposal dpp logical framework work scheduling planning · project documents">
-              <div class="ac-cover"><img src="Academic/Project/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Planning · Project documents</div>
-                <h3>Project Planning Studio</h3>
-                <p>4 projects: Concept note · Terms of reference · Proposal · DPP</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>4 projects</span><span>5 figures</span><span>4 PDFs</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card is-extra" href="Academic/Social/index.html" data-cats="research"
-              data-title="Social &amp; Physical Surveys" data-desc="A Study on Activity Pattern of University Students during Covid-19 Pandemic in Bangladesh" data-link="Academic/Social/index.html"
-              data-search="social &amp; physical surveys a study on activity pattern of university students during covid-19 pandemic in bangladesh an online survey (2021) of how university students in bangladesh spent their days during and outside the covid-19 lockdown: studying, sleeping, household work, family time, recreation, exercise and online work. online survey time-use analysis covid-19 lockdown vs non-lockdown research · online survey">
-              <div class="ac-cover"><img src="Academic/Social/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Research · Online survey</div>
-                <h3>Social &amp; Physical Surveys</h3>
-                <p>A Study on Activity Pattern of University Students during Covid-19 Pandemic in Bangladesh</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>1 project</span><span>9 figures</span><span>2 PDFs</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card is-extra" href="Academic/Carto/index.html" data-cats="geo"
-              data-title="Cartography Workshop" data-desc="Hand-drafted Thematic Maps" data-link="Academic/Carto/index.html"
-              data-search="cartography workshop hand-drafted thematic maps hand-drafted thematic maps from the surveying and cartography workshop (plan 162): agricultural statistics shown with pie and bar charts, a district base map, road accidents by district, and monthly rainfall. manual cartography proportional pie charts bar chart maps choropleth rainfall map gis · hand-drafted maps">
-              <div class="ac-cover"><img src="Academic/Carto/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">GIS · Hand-drafted maps</div>
-                <h3>Cartography Workshop</h3>
-                <p>Hand-drafted Thematic Maps</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>1 project</span><span>5 figures</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-            <a class="ac-card is-extra" href="Academic/Program/index.html" data-cats="transport geo"
-              data-title="Programming Studio" data-desc="Trip Assignment: Identifying the Optimum Commuting Route" data-link="Academic/Program/index.html"
-              data-search="programming studio trip assignment: identifying the optimum commuting route trip assignment, the last step of the four-step travel demand model, implemented in python: an all-or-nothing assignment that uses dijkstra&#x27;s algorithm to find the optimum commuting route across a network. python dijkstra&#x27;s algorithm all-or-nothing assignment four-step model network analysis transport · programming">
-              <div class="ac-cover"><img src="Academic/Program/web/cover.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"></div>
-              <div class="ac-body">
-                <div class="ac-kicker">Transport · Programming</div>
-                <h3>Programming Studio</h3>
-                <p>Trip Assignment: Identifying the Optimum Commuting Route</p>
-                <div class="ac-foot">
-                  <div class="ac-meta"><span>1 project</span><span>4 figures</span></div>
-                  <span class="ac-go">Open →</span>
-                </div>
-              </div>
-            </a>
-          </div>
-        <p class="empty" id="acEmpty" hidden>No studio matches that. Try a broader word, such as “survey”.</p>
-        <div class="more"><button class="button" id="showProjectsBtn" type="button" aria-controls="academicGrid" aria-expanded="false">Show all 12 studios</button></div>
+        <div class="ac-more">
+          <h3>Documents, code and maps</h3>
+          <ul>
+            <li class="ac-item"><h4><a href="Academic/Project/index.html#project-1">Concept note</a></h4><p>Bringing the Sustainable Development Goals into city planning</p></li>
+            <li class="ac-item"><h4><a href="Academic/Project/index.html#project-2">Terms of reference</a></h4><p>Rural infrastructure in the Haor region</p></li>
+            <li class="ac-item"><h4><a href="Academic/Project/index.html#project-3">Technical and financial proposal</a></h4><p>Turag flood zone and a compact township</p></li>
+            <li class="ac-item"><h4><a href="Academic/Project/index.html#project-4">Development Project Proposal</a></h4><p>A 214 km railway from Bhanga to Kuakata</p></li>
+            <li class="ac-item"><h4><a href="Academic/Program/index.html">Python program</a></h4><p>The shortest commuting route, using Dijkstra’s algorithm</p></li>
+            <li class="ac-item"><h4><a href="Academic/Carto/index.html">Hand-drafted maps</a></h4><p>Rice, rainfall and road accidents</p></li>
+          </ul>
+        </div>
       </div>
     </section>
 
