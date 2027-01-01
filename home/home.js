@@ -198,6 +198,34 @@
   document.addEventListener("visibilitychange", syncVideos);
   layout(false);
 
+  /* ---------- Academic projects: pick a topic, then a project ---------- */
+  const topics = all(".ac-tabs [role=tab]");
+  function pickTopic(tab, focus){
+    topics.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.classList.toggle("active", on);
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    const row = tab.parentElement;
+    row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - 20, behavior: calm ? "auto" : "smooth" });
+    if(focus) tab.focus({ preventScroll: true });
+  }
+  topics.forEach((tab, i) => {
+    tab.addEventListener("click", () => pickTopic(tab));
+    tab.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if(step){ e.preventDefault(); pickTopic(topics[(i + step + topics.length) % topics.length], true); }
+    });
+  });
+  all(".ac-thumbs button").forEach(button => button.addEventListener("click", () => {
+    for(const b of button.parentElement.children){
+      b.setAttribute("aria-pressed", b === button);
+      $(b.getAttribute("aria-controls")).hidden = b !== button;
+    }
+  }));
+
   /* ---------- Copy email ---------- */
   $("copyEmail").addEventListener("click", async e => {
     const button = e.currentTarget, mail = document.querySelector(".mail");
@@ -225,10 +253,9 @@
     { title: "Fakirhat transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#fakirhat" },
     { title: "Kaliganj transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#kaliganj" },
     { title: "Dumki transport survey", info: "Work · Sheltech Consultants", go: "Job/sh.html#dumki" },
-    ...all(".ac-item").map(li => {
-      const link = li.querySelector("a");
-      return { title: link.textContent, info: "Academic project · " + li.querySelector("p:last-child").textContent, more: li.textContent + " " + link.getAttribute("href"), go: link.getAttribute("href") };
-    }),
+    ...all(".ac-item").map(item => ({ title: item.querySelector("h3").textContent, info: "Academic project · " + item.querySelector(".ac-how").textContent, more: item.querySelector("p").textContent + " " + item.querySelector(".button").getAttribute("href"), go: item.querySelector(".button").getAttribute("href") })),
+    { title: "Concept note: the SDGs in cities", info: "Academic project · Project Planning Studio", go: "Academic/Project/index.html#project-1" },
+    { title: "Terms of reference: Haor region", info: "Academic project · Project Planning Studio", go: "Academic/Project/index.html#project-2" },
     ...[["Education", "education"], ["Undergraduate thesis", "thesis"], ["Awards and certificates", "achievements"], ["IELTS 7.0", "IELTS"], ["Contact", "contact"]].map(([title, id]) => ({ title, info: "On this page", go: "#" + id })),
     ...all(".tool").map(t => ({ title: t.textContent.trim(), info: "Tool", go: "#skills-badges" }))
   ];
