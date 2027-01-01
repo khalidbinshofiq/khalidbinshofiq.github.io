@@ -219,29 +219,40 @@
       </div>
     </section>
 
-    <!-- ============ ACADEMIC PROJECTS: five topics, one project on show at a time. Pictures in home/academic/ ============ -->
+    <!-- ============ ACADEMIC PROJECTS: 12 studios in a grid, each opens a window with its projects. Pictures in home/academic/ ============ -->
     <section class="band" id="academic-projects">
       <div class="wrap">
         <header class="head">
           <h2>Academic projects</h2>
-          <p>Studio work from my Bachelor of Urban &amp; Regional Planning at BUET, much of it done in groups. Pick a topic, then a project.</p>
+          <p>Twelve studios and 23 projects from my Bachelor of Urban &amp; Regional Planning at BUET, much of it done in groups. Open one to see what it found.</p>
         </header>
-        <div class="ac-tabs" role="tablist" aria-label="Topics">
-          <button class="chip active" type="button" role="tab" id="ac-tab-0" aria-controls="ac-0" aria-selected="true">Why districts differ</button>
-          <button class="chip" type="button" role="tab" id="ac-tab-1" aria-controls="ac-1" aria-selected="false" tabindex="-1">What makes travel hard</button>
-          <button class="chip" type="button" role="tab" id="ac-tab-2" aria-controls="ac-2" aria-selected="false" tabindex="-1">How places could be planned</button>
-          <button class="chip" type="button" role="tab" id="ac-tab-3" aria-controls="ac-3" aria-selected="false" tabindex="-1">What people need</button>
-          <button class="chip" type="button" role="tab" id="ac-tab-4" aria-controls="ac-4" aria-selected="false" tabindex="-1">Documents, code and maps</button>
+        <div class="ac-grid">
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-regional-studio"><img src="home/academic/tiles/hdi.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Regional planning</strong><span>Dhaka, Gazipur and Feni lead the country in human development.</span><em>4 projects</em></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-urban-studio"><img src="home/academic/tiles/agargaon.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Urban planning</strong><span>A metro station area replanned, with parks on 21% of the land.</span><em>2 projects</em></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-transportation-studio"><img src="home/academic/tiles/campus.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Transport planning</strong><span>Campus ramps are as steep as 1:5.5. The standard is 1:12.</span><em>4 projects</em></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-gis-studio"><img src="home/academic/tiles/fire.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>GIS and remote sensing</strong><span>Fire crews need 23.5 minutes on average to reach main hospitals.</span><em>2 projects</em></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-landscape-studio"><img src="home/academic/tiles/floodplain.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Landscape planning</strong><span>Giving the Jamuna its floodplain back by 2050.</span></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-site-studio"><img src="home/academic/tiles/neighbourhood.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Site planning</strong><span>Room for 60,000 residents in three street patterns.</span></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-participatory-studio"><img src="home/academic/tiles/market.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Participatory planning</strong><span>Market vendors have no legal right to their place.</span></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-rural-studio"><img src="home/academic/tiles/rural.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Rural planning</strong><span>Non-farmers want urban services more than farmers do.</span></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-social-studio"><img src="home/academic/tiles/student-day.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Social survey</strong><span>In lockdown, students’ time online rose from 18% to 29% of the day.</span></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-project-studio"><img src="home/academic/tiles/railway.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Project planning</strong><span>A 214 km railway from Bhanga to Kuakata, and three other proposals.</span><em>4 projects</em></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-program-studio"><img src="home/academic/tiles/route.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Programming</strong><span>The shortest commuting route, found with Python.</span></button>
+          <button class="ac-tile" type="button" aria-haspopup="dialog" data-studio="ac-carto-studio"><img src="home/academic/tiles/hand-map.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><strong>Cartography</strong><span>Rice, rainfall and road accidents, drawn by hand.</span></button>
         </div>
-        <div class="ac-panel" role="tabpanel" id="ac-0" aria-labelledby="ac-tab-0">
+      </div>
+    <dialog class="viewer ac-dialog" id="ac-regional-studio" aria-labelledby="ac-regional-studio-name">
+      <div class="viewer-head"><h2 id="ac-regional-studio-name">Regional planning</h2><div class="viewer-actions"><a class="button primary" href="Academic/Regional/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel">
           <div class="ac-stage">
-            <article class="ac-item" id="ac-growth">
-              <button class="ac-pic" type="button" data-view="home/academic/growth.webp" data-kind="image" data-title="Which districts gained jobs fastest?" title="Enlarge"><img src="home/academic/growth.webp" alt="Bar chart and map of job growth in six districts against the national rate of 69%" loading="lazy" decoding="async"></button>
-              <div class="ac-words"><h3>Which districts gained jobs fastest?</h3><p>Five of six north-western districts grew faster than the country between 2003 and 2013. Kushtia fell behind.</p><p class="ac-how">Shift-share analysis</p><a class="button" href="Academic/Regional/index.html#project-1" aria-label="See the project: Which districts gained jobs fastest?">See the project</a></div>
-            </article>
-            <article class="ac-item" id="ac-hdi" hidden>
+            <article class="ac-item" id="ac-hdi">
               <button class="ac-pic" type="button" data-view="home/academic/hdi.webp" data-kind="image" data-title="Where is human development highest?" title="Enlarge"><img src="home/academic/hdi.webp" alt="Map of Bangladesh districts in five classes of human development" loading="lazy" decoding="async"></button>
               <div class="ac-words"><h3>Where is human development highest?</h3><p>Dhaka, Gazipur and Feni lead. Kurigram, Jamalpur and Joypurhat come last.</p><p class="ac-how">Human Development Index, 64 districts</p><a class="button" href="Academic/Regional/index.html#project-2" aria-label="See the project: Where is human development highest?">See the project</a></div>
+            </article>
+            <article class="ac-item" id="ac-growth" hidden>
+              <button class="ac-pic" type="button" data-view="home/academic/growth.webp" data-kind="image" data-title="Which districts gained jobs fastest?" title="Enlarge"><img src="home/academic/growth.webp" alt="Bar chart and map of job growth in six districts against the national rate of 69%" loading="lazy" decoding="async"></button>
+              <div class="ac-words"><h3>Which districts gained jobs fastest?</h3><p>Five of six north-western districts grew faster than the country between 2003 and 2013. Kushtia fell behind.</p><p class="ac-how">Shift-share analysis</p><a class="button" href="Academic/Regional/index.html#project-1" aria-label="See the project: Which districts gained jobs fastest?">See the project</a></div>
             </article>
             <article class="ac-item" id="ac-schools" hidden>
               <button class="ac-pic" type="button" data-view="home/academic/schools.webp" data-kind="image" data-title="Are schools shared fairly?" title="Enlarge"><img src="home/academic/schools.webp" alt="Three maps showing where primary schools, secondary schools and colleges are short" loading="lazy" decoding="async"></button>
@@ -253,25 +264,47 @@
             </article>
           </div>
           <div class="ac-thumbs" role="group" aria-label="Projects">
-            <button type="button" aria-controls="ac-growth" aria-pressed="true"><img src="home/academic/thumbs/growth.webp" width="220" height="140" alt="" loading="lazy"><span>Which districts gained jobs fastest?</span></button>
-            <button type="button" aria-controls="ac-hdi" aria-pressed="false"><img src="home/academic/thumbs/hdi.webp" width="220" height="140" alt="" loading="lazy"><span>Where is human development highest?</span></button>
+            <button type="button" aria-controls="ac-hdi" aria-pressed="true"><img src="home/academic/thumbs/hdi.webp" width="220" height="140" alt="" loading="lazy"><span>Where is human development highest?</span></button>
+            <button type="button" aria-controls="ac-growth" aria-pressed="false"><img src="home/academic/thumbs/growth.webp" width="220" height="140" alt="" loading="lazy"><span>Which districts gained jobs fastest?</span></button>
             <button type="button" aria-controls="ac-schools" aria-pressed="false"><img src="home/academic/thumbs/schools.webp" width="220" height="140" alt="" loading="lazy"><span>Are schools shared fairly?</span></button>
             <button type="button" aria-controls="ac-catchment" aria-pressed="false"><img src="home/academic/thumbs/catchment.webp" width="220" height="140" alt="" loading="lazy"><span>How far does a district’s pull reach?</span></button>
           </div>
         </div>
-        <div class="ac-panel" role="tabpanel" id="ac-1" aria-labelledby="ac-tab-1" hidden>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-urban-studio" aria-labelledby="ac-urban-studio-name">
+      <div class="viewer-head"><h2 id="ac-urban-studio-name">Urban planning</h2><div class="viewer-actions"><a class="button primary" href="Academic/Urban/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel">
           <div class="ac-stage">
-            <article class="ac-item" id="ac-school-traffic">
-              <div class="ac-pic is-drawn"><table class="ac-los"><thead><tr><th scope="col">Road</th><th scope="col">8:00</th><th scope="col">8:45</th><th scope="col">12:00</th><th scope="col">12:30</th></tr></thead><tbody><tr><th scope="row">Chowdhury Para Road, past the school</th><td class="los-f">F</td><td class="los-f">F</td><td class="los-f">F</td><td class="los-f">F</td></tr><tr><th scope="row">DIT Road, southbound</th><td class="los-e">E</td><td class="los-f">F</td><td class="los-e">E</td><td class="los-f">F</td></tr><tr><th scope="row">Shaheed Baki Road, southbound</th><td class="los-b">B</td><td class="los-b">B</td><td class="los-d">D</td><td class="los-b">B</td></tr><tr><th scope="row">Chowdhury Para to Matir Masjid Road</th><td class="los-a">A</td><td class="los-b">B</td><td class="los-a">A</td><td class="los-a">A</td></tr></tbody></table></div>
-              <div class="ac-words"><h3>How much traffic does a large school cause?</h3><p>The road past the school failed at every count, so we proposed moving car drop-off to the quiet road beside it.</p><p class="ac-how">Level of service from A (free) to F (jammed), Malibagh, 2023</p><a class="button" href="Academic/Transportation/index.html#project-1" aria-label="See the project: How much traffic does a large school cause?">See the project</a></div>
+            <article class="ac-item" id="ac-agargaon">
+              <div class="ac-pic is-drawn"><div data-widget="agargaon"></div><ul class="key"><li><i style="background:#ffd37f"></i>Homes</li><li><i style="background:#ff00c5"></i>Mixed use</li><li><i style="background:#444f89"></i>Commercial</li><li><i style="background:#ffbebe"></i>Institutions</li><li><i style="background:#e8beff"></i>Education</li><li><i style="background:#aef0ae"></i>Park (proposed) or farmland</li><li><i style="background:#722400"></i>Restricted</li><li><i style="background:#e60000"></i>Public space</li></ul></div>
+              <div class="ac-words"><h3>What should grow around a metro station?</h3><p>Homes, shops and mixed use near the station, and parks raised from nothing to 21% of the land.</p><p class="ac-how">Transit-oriented plan, 500 m around Agargaon</p><a class="button" href="Academic/Urban/index.html#project-1" aria-label="See the project: What should grow around a metro station?">See the project</a></div>
             </article>
-            <article class="ac-item" id="ac-campus" hidden>
+            <article class="ac-item" id="ac-housing" hidden>
+              <button class="ac-pic" type="button" data-view="home/academic/housing.webp" data-kind="image" data-title="How do low-income residents want to be housed?" title="Enlarge"><img src="home/academic/housing.webp" alt="Pie chart of preferred housing programmes, led by on-site upgrading at 42%" loading="lazy" decoding="async"></button>
+              <div class="ac-words"><h3>How do low-income residents want to be housed?</h3><p>Better homes where they already live. None of the 12 groups preferred resettlement.</p><p class="ac-how">Group discussions in 12 settlements</p><a class="button" href="Academic/Urban/index.html#project-2" aria-label="See the project: How do low-income residents want to be housed?">See the project</a></div>
+            </article>
+          </div>
+          <div class="ac-thumbs" role="group" aria-label="Projects">
+            <button type="button" aria-controls="ac-agargaon" aria-pressed="true"><img src="home/academic/thumbs/agargaon.webp" width="220" height="140" alt="" loading="lazy"><span>What should grow around a metro station?</span></button>
+            <button type="button" aria-controls="ac-housing" aria-pressed="false"><img src="home/academic/thumbs/housing.webp" width="220" height="140" alt="" loading="lazy"><span>How do low-income residents want to be housed?</span></button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-transportation-studio" aria-labelledby="ac-transportation-studio-name">
+      <div class="viewer-head"><h2 id="ac-transportation-studio-name">Transport planning</h2><div class="viewer-actions"><a class="button primary" href="Academic/Transportation/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel">
+          <div class="ac-stage">
+            <article class="ac-item" id="ac-campus">
               <button class="ac-pic" type="button" data-view="home/academic/campus.webp" data-kind="image" data-title="Can a wheelchair user cross the campus?" title="Enlarge"><img src="home/academic/campus.webp" alt="Map of the four audit routes on the BUET campus" loading="lazy" decoding="async"></button>
               <div class="ac-words"><h3>Can a wheelchair user cross the campus?</h3><p>Not without help. Ramps were as steep as 1:5.5, where the standard is 1:12.</p><p class="ac-how">Accessibility audit on four BUET routes</p><a class="button" href="Academic/Transportation/index.html#project-2" aria-label="See the project: Can a wheelchair user cross the campus?">See the project</a></div>
             </article>
-            <article class="ac-item" id="ac-fire" hidden>
-              <button class="ac-pic" type="button" data-view="home/academic/fire.webp" data-kind="image" data-title="How fast can fire crews reach hospitals?" title="Enlarge"><img src="home/academic/fire.webp" alt="Map of the shortest routes from fire stations to hospitals in Dhaka" loading="lazy" decoding="async"></button>
-              <div class="ac-words"><h3>How fast can fire crews reach hospitals?</h3><p>In 23.5 minutes on average by the shortest route, with parts of Dhaka outside every service area.</p><p class="ac-how">Network analysis in ArcMap</p><a class="button" href="Academic/GIS/index.html#project-1" aria-label="See the project: How fast can fire crews reach hospitals?">See the project</a></div>
+            <article class="ac-item" id="ac-school-traffic" hidden>
+              <div class="ac-pic is-drawn"><table class="ac-los"><thead><tr><th scope="col">Road</th><th scope="col">8:00</th><th scope="col">8:45</th><th scope="col">12:00</th><th scope="col">12:30</th></tr></thead><tbody><tr><th scope="row">Chowdhury Para Road, past the school</th><td class="los-f">F</td><td class="los-f">F</td><td class="los-f">F</td><td class="los-f">F</td></tr><tr><th scope="row">DIT Road, southbound</th><td class="los-e">E</td><td class="los-f">F</td><td class="los-e">E</td><td class="los-f">F</td></tr><tr><th scope="row">Shaheed Baki Road, southbound</th><td class="los-b">B</td><td class="los-b">B</td><td class="los-d">D</td><td class="los-b">B</td></tr><tr><th scope="row">Chowdhury Para to Matir Masjid Road</th><td class="los-a">A</td><td class="los-b">B</td><td class="los-a">A</td><td class="los-a">A</td></tr></tbody></table></div>
+              <div class="ac-words"><h3>How much traffic does a large school cause?</h3><p>The road past the school failed at every count, so we proposed moving car drop-off to the quiet road beside it.</p><p class="ac-how">Level of service from A (free) to F (jammed), Malibagh, 2023</p><a class="button" href="Academic/Transportation/index.html#project-1" aria-label="See the project: How much traffic does a large school cause?">See the project</a></div>
             </article>
             <article class="ac-item" id="ac-eid" hidden>
               <button class="ac-pic" type="button" data-view="home/academic/eid.webp" data-kind="image" data-title="When should you travel before Eid?" title="Enlarge"><img src="home/academic/eid.webp" alt="Map of the Dhaka to Rajshahi highway and its alternative route" loading="lazy" decoding="async"></button>
@@ -283,26 +316,22 @@
             </article>
           </div>
           <div class="ac-thumbs" role="group" aria-label="Projects">
-            <button type="button" aria-controls="ac-school-traffic" aria-pressed="true"><img src="home/academic/thumbs/school-traffic.webp" width="220" height="140" alt="" loading="lazy"><span>How much traffic does a large school cause?</span></button>
-            <button type="button" aria-controls="ac-campus" aria-pressed="false"><img src="home/academic/thumbs/campus.webp" width="220" height="140" alt="" loading="lazy"><span>Can a wheelchair user cross the campus?</span></button>
-            <button type="button" aria-controls="ac-fire" aria-pressed="false"><img src="home/academic/thumbs/fire.webp" width="220" height="140" alt="" loading="lazy"><span>How fast can fire crews reach hospitals?</span></button>
+            <button type="button" aria-controls="ac-campus" aria-pressed="true"><img src="home/academic/thumbs/campus.webp" width="220" height="140" alt="" loading="lazy"><span>Can a wheelchair user cross the campus?</span></button>
+            <button type="button" aria-controls="ac-school-traffic" aria-pressed="false"><img src="home/academic/thumbs/school-traffic.webp" width="220" height="140" alt="" loading="lazy"><span>How much traffic does a large school cause?</span></button>
             <button type="button" aria-controls="ac-eid" aria-pressed="false"><img src="home/academic/thumbs/eid.webp" width="220" height="140" alt="" loading="lazy"><span>When should you travel before Eid?</span></button>
             <button type="button" aria-controls="ac-trip" aria-pressed="false"><img src="home/academic/thumbs/trip.webp" width="220" height="140" alt="" loading="lazy"><span>What is one trip across Dhaka like?</span></button>
           </div>
         </div>
-        <div class="ac-panel" role="tabpanel" id="ac-2" aria-labelledby="ac-tab-2" hidden>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-gis-studio" aria-labelledby="ac-gis-studio-name">
+      <div class="viewer-head"><h2 id="ac-gis-studio-name">GIS and remote sensing</h2><div class="viewer-actions"><a class="button primary" href="Academic/GIS/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel">
           <div class="ac-stage">
-            <article class="ac-item" id="ac-agargaon">
-              <div class="ac-pic is-drawn"><div data-widget="agargaon"></div><ul class="key"><li><i style="background:#ffd37f"></i>Homes</li><li><i style="background:#ff00c5"></i>Mixed use</li><li><i style="background:#444f89"></i>Commercial</li><li><i style="background:#ffbebe"></i>Institutions</li><li><i style="background:#e8beff"></i>Education</li><li><i style="background:#aef0ae"></i>Park (proposed) or farmland</li><li><i style="background:#722400"></i>Restricted</li><li><i style="background:#e60000"></i>Public space</li></ul></div>
-              <div class="ac-words"><h3>What should grow around a metro station?</h3><p>Homes, shops and mixed use near the station, and parks raised from nothing to 21% of the land.</p><p class="ac-how">Transit-oriented plan, 500 m around Agargaon</p><a class="button" href="Academic/Urban/index.html#project-1" aria-label="See the project: What should grow around a metro station?">See the project</a></div>
-            </article>
-            <article class="ac-item" id="ac-floodplain" hidden>
-              <button class="ac-pic" type="button" data-view="home/academic/floodplain.webp" data-kind="image" data-title="How can people and the Jamuna share a floodplain?" title="Enlarge"><img src="home/academic/floodplain.webp" alt="Cross-sections of the river today, with an embankment, and as proposed, with a planted buffer" loading="lazy" decoding="async"></button>
-              <div class="ac-words"><h3>How can people and the Jamuna share a floodplain?</h3><p>Take the embankment away, move homes to higher ground and plant a buffer along the edge by 2050.</p><p class="ac-how">Landscape plan for 2025, 2035 and 2050</p><a class="button" href="Academic/Landscape/index.html" aria-label="See the project: How can people and the Jamuna share a floodplain?">See the project</a></div>
-            </article>
-            <article class="ac-item" id="ac-neighbourhood" hidden>
-              <button class="ac-pic" type="button" data-view="home/academic/neighbourhood.webp" data-kind="image" data-title="Can 60,000 people share one neighbourhood?" title="Enlarge"><img src="home/academic/neighbourhood.webp" alt="Three street patterns used in the neighbourhood plan" loading="lazy" decoding="async"></button>
-              <div class="ac-words"><h3>Can 60,000 people share one neighbourhood?</h3><p>Nearly. Nine of twelve types of facility meet the 2015 land rules, and the rest fall 2 to 3% short.</p><p class="ac-how">Site plan, Annanya Residential Area</p><a class="button" href="Academic/Site/index.html" aria-label="See the project: Can 60,000 people share one neighbourhood?">See the project</a></div>
+            <article class="ac-item" id="ac-fire">
+              <button class="ac-pic" type="button" data-view="home/academic/fire.webp" data-kind="image" data-title="How fast can fire crews reach hospitals?" title="Enlarge"><img src="home/academic/fire.webp" alt="Map of the shortest routes from fire stations to hospitals in Dhaka" loading="lazy" decoding="async"></button>
+              <div class="ac-words"><h3>How fast can fire crews reach hospitals?</h3><p>In 23.5 minutes on average by the shortest route, with parts of Dhaka outside every service area.</p><p class="ac-how">Network analysis in ArcMap</p><a class="button" href="Academic/GIS/index.html#project-1" aria-label="See the project: How fast can fire crews reach hospitals?">See the project</a></div>
             </article>
             <article class="ac-item" id="ac-health-centre" hidden>
               <button class="ac-pic" type="button" data-view="home/academic/health-centre.webp" data-kind="image" data-title="Where should a new health centre go?" title="Enlarge"><img src="home/academic/health-centre.webp" alt="Map of Ward 73 with suitable locations shaded pink" loading="lazy" decoding="async"></button>
@@ -310,66 +339,125 @@
             </article>
           </div>
           <div class="ac-thumbs" role="group" aria-label="Projects">
-            <button type="button" aria-controls="ac-agargaon" aria-pressed="true"><img src="home/academic/thumbs/agargaon.webp" width="220" height="140" alt="" loading="lazy"><span>What should grow around a metro station?</span></button>
-            <button type="button" aria-controls="ac-floodplain" aria-pressed="false"><img src="home/academic/thumbs/floodplain.webp" width="220" height="140" alt="" loading="lazy"><span>How can people and the Jamuna share a floodplain?</span></button>
-            <button type="button" aria-controls="ac-neighbourhood" aria-pressed="false"><img src="home/academic/thumbs/neighbourhood.webp" width="220" height="140" alt="" loading="lazy"><span>Can 60,000 people share one neighbourhood?</span></button>
+            <button type="button" aria-controls="ac-fire" aria-pressed="true"><img src="home/academic/thumbs/fire.webp" width="220" height="140" alt="" loading="lazy"><span>How fast can fire crews reach hospitals?</span></button>
             <button type="button" aria-controls="ac-health-centre" aria-pressed="false"><img src="home/academic/thumbs/health-centre.webp" width="220" height="140" alt="" loading="lazy"><span>Where should a new health centre go?</span></button>
           </div>
         </div>
-        <div class="ac-panel" role="tabpanel" id="ac-3" aria-labelledby="ac-tab-3" hidden>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-landscape-studio" aria-labelledby="ac-landscape-studio-name">
+      <div class="viewer-head"><h2 id="ac-landscape-studio-name">Landscape planning</h2><div class="viewer-actions"><a class="button primary" href="Academic/Landscape/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel is-single">
+          <div class="ac-stage">
+            <article class="ac-item" id="ac-floodplain">
+              <button class="ac-pic" type="button" data-view="home/academic/floodplain.webp" data-kind="image" data-title="How can people and the Jamuna share a floodplain?" title="Enlarge"><img src="home/academic/floodplain.webp" alt="Cross-sections of the river today, with an embankment, and as proposed, with a planted buffer" loading="lazy" decoding="async"></button>
+              <div class="ac-words"><h3>How can people and the Jamuna share a floodplain?</h3><p>Take the embankment away, move homes to higher ground and plant a buffer along the edge by 2050.</p><p class="ac-how">Landscape plan for 2025, 2035 and 2050</p><a class="button" href="Academic/Landscape/index.html" aria-label="See the project: How can people and the Jamuna share a floodplain?">See the project</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-site-studio" aria-labelledby="ac-site-studio-name">
+      <div class="viewer-head"><h2 id="ac-site-studio-name">Site planning</h2><div class="viewer-actions"><a class="button primary" href="Academic/Site/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel is-single">
+          <div class="ac-stage">
+            <article class="ac-item" id="ac-neighbourhood">
+              <button class="ac-pic" type="button" data-view="home/academic/neighbourhood.webp" data-kind="image" data-title="Can 60,000 people share one neighbourhood?" title="Enlarge"><img src="home/academic/neighbourhood.webp" alt="Three street patterns used in the neighbourhood plan" loading="lazy" decoding="async"></button>
+              <div class="ac-words"><h3>Can 60,000 people share one neighbourhood?</h3><p>Nearly. Nine of twelve types of facility meet the 2015 land rules, and the rest fall 2 to 3% short.</p><p class="ac-how">Site plan, Annanya Residential Area</p><a class="button" href="Academic/Site/index.html" aria-label="See the project: Can 60,000 people share one neighbourhood?">See the project</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-participatory-studio" aria-labelledby="ac-participatory-studio-name">
+      <div class="viewer-head"><h2 id="ac-participatory-studio-name">Participatory planning</h2><div class="viewer-actions"><a class="button primary" href="Academic/Participatory/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel is-single">
           <div class="ac-stage">
             <article class="ac-item" id="ac-market">
               <button class="ac-pic" type="button" data-view="home/academic/market.webp" data-kind="image" data-title="Who holds power over an informal market?" title="Enlarge"><img src="home/academic/market.webp" alt="Diagram of the people and offices around the vendors, with supporting and conflicting links" loading="lazy" decoding="async"></button>
               <div class="ac-words"><h3>Who holds power over an informal market?</h3><p>Vendors depend on local leaders and have no legal right to their place, which leaves them open to extortion and eviction.</p><p class="ac-how">Participatory study, Iraqi Playground</p><a class="button" href="Academic/Participatory/index.html" aria-label="See the project: Who holds power over an informal market?">See the project</a></div>
             </article>
-            <article class="ac-item" id="ac-rural" hidden>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-rural-studio" aria-labelledby="ac-rural-studio-name">
+      <div class="viewer-head"><h2 id="ac-rural-studio-name">Rural planning</h2><div class="viewer-actions"><a class="button primary" href="Academic/Rural/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel is-single">
+          <div class="ac-stage">
+            <article class="ac-item" id="ac-rural">
               <div class="ac-pic is-drawn"><svg viewBox="24 76 720 406" role="img" aria-label="Average need for urban amenities out of 5, farmers and non-farmers: Education 4.09 and 4.28; Growth centres 3.98 and 4.10; Internet and ICT 3.57 and 3.81; Economic services 3.74 and 3.78; Community space 3.39 and 3.62" font-family="'Times New Roman', Tinos, serif" fill="currentColor"><circle cx="46" cy="102" r="12" fill="#2f8f4e"/><text x="68" y="112" font-size="30">Farmers</text><circle cx="212" cy="102" r="12" fill="#e0861a"/><text x="234" y="112" font-size="30">Non-farmers</text><path d="M423 150V432" stroke="#e2e4e7" stroke-width="2"/><text x="423" y="470" text-anchor="middle" fill="currentColor" font-size="28">3.5</text><path d="M610 150V432" stroke="#e2e4e7" stroke-width="2"/><text x="610" y="470" text-anchor="middle" fill="currentColor" font-size="28">4.0</text><text x="34" y="188" font-size="31">Education</text><path class="gap" d="M644 178H715" stroke="#c5cad0" stroke-width="8"/><circle cx="644" cy="178" r="13" fill="#2f8f4e"/><circle cx="715" cy="178" r="13" fill="#e0861a"/><text x="34" y="246" font-size="31">Growth centres</text><path class="gap" d="M603 236H648" stroke="#c5cad0" stroke-width="8"/><circle cx="603" cy="236" r="13" fill="#2f8f4e"/><circle cx="648" cy="236" r="13" fill="#e0861a"/><text x="34" y="304" font-size="31">Internet and ICT</text><path class="gap" d="M450 294H539" stroke="#c5cad0" stroke-width="8"/><circle cx="450" cy="294" r="13" fill="#2f8f4e"/><circle cx="539" cy="294" r="13" fill="#e0861a"/><text x="34" y="362" font-size="31">Economic services</text><path class="gap" d="M513 352H528" stroke="#c5cad0" stroke-width="8"/><circle cx="513" cy="352" r="13" fill="#2f8f4e"/><circle cx="528" cy="352" r="13" fill="#e0861a"/><text x="34" y="420" font-size="31">Community space</text><path class="gap" d="M382 410H468" stroke="#c5cad0" stroke-width="8"/><circle cx="382" cy="410" r="13" fill="#2f8f4e"/><circle cx="468" cy="410" r="13" fill="#e0861a"/></svg></div>
               <div class="ac-words"><h3>Do farmers and non-farmers want the same things?</h3><p>Both want urban services. Non-farmers score each one higher, most of all internet and community space.</p><p class="ac-how">How needed, out of 5: 452 people, four divisions</p><a class="button" href="Academic/Rural/index.html" aria-label="See the project: Do farmers and non-farmers want the same things?">See the project</a></div>
             </article>
-            <article class="ac-item" id="ac-housing" hidden>
-              <button class="ac-pic" type="button" data-view="home/academic/housing.webp" data-kind="image" data-title="How do low-income residents want to be housed?" title="Enlarge"><img src="home/academic/housing.webp" alt="Pie chart of preferred housing programmes, led by on-site upgrading at 42%" loading="lazy" decoding="async"></button>
-              <div class="ac-words"><h3>How do low-income residents want to be housed?</h3><p>Better homes where they already live. None of the 12 groups preferred resettlement.</p><p class="ac-how">Group discussions in 12 settlements</p><a class="button" href="Academic/Urban/index.html#project-2" aria-label="See the project: How do low-income residents want to be housed?">See the project</a></div>
-            </article>
-            <article class="ac-item" id="ac-student-day" hidden>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-social-studio" aria-labelledby="ac-social-studio-name">
+      <div class="viewer-head"><h2 id="ac-social-studio-name">Social survey</h2><div class="viewer-actions"><a class="button primary" href="Academic/Social/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel is-single">
+          <div class="ac-stage">
+            <article class="ac-item" id="ac-student-day">
               <div class="ac-pic is-drawn"><div class="ac-day"><p>In lockdown</p><div><i style="flex-grow:33;background:#8fb08c">33</i><i style="flex-grow:29;background:#8aa9cf">29</i><i style="flex-grow:10;background:#e6b584">10</i><i style="flex-grow:6;background:#86c0c4">6</i><i style="flex-grow:6;background:#a99bc4">6</i><i style="flex-grow:2;background:#7d8a97"></i><i style="flex-grow:14;background:#d5d8db">14</i></div><p>Outside lockdown</p><div><i style="flex-grow:29;background:#8fb08c">29</i><i style="flex-grow:18;background:#8aa9cf">18</i><i style="flex-grow:6;background:#e6b584">6</i><i style="flex-grow:9;background:#86c0c4">9</i><i style="flex-grow:7;background:#a99bc4">7</i><i style="flex-grow:2;background:#7d8a97"></i><i style="flex-grow:29;background:#d5d8db">29</i></div><ul class="key"><li><i style="background:#8fb08c"></i>Sleeping</li><li><i style="background:#8aa9cf"></i>Time online</li><li><i style="background:#e6b584"></i>Recreation</li><li><i style="background:#86c0c4"></i>Studying</li><li><i style="background:#a99bc4"></i>Housework</li><li><i style="background:#7d8a97"></i>Exercise</li><li><i style="background:#d5d8db"></i>Other</li></ul></div></div>
               <div class="ac-words"><h3>How did lockdown change a student’s day?</h3><p>Time online rose from 18% to 29% of the day, and studying fell from 9% to 6%.</p><p class="ac-how">Share of the day, online survey of 410 students, 2021</p><a class="button" href="Academic/Social/index.html" aria-label="See the project: How did lockdown change a student’s day?">See the project</a></div>
             </article>
           </div>
-          <div class="ac-thumbs" role="group" aria-label="Projects">
-            <button type="button" aria-controls="ac-market" aria-pressed="true"><img src="home/academic/thumbs/market.webp" width="220" height="140" alt="" loading="lazy"><span>Who holds power over an informal market?</span></button>
-            <button type="button" aria-controls="ac-rural" aria-pressed="false"><img src="home/academic/thumbs/rural.webp" width="220" height="140" alt="" loading="lazy"><span>Do farmers and non-farmers want the same things?</span></button>
-            <button type="button" aria-controls="ac-housing" aria-pressed="false"><img src="home/academic/thumbs/housing.webp" width="220" height="140" alt="" loading="lazy"><span>How do low-income residents want to be housed?</span></button>
-            <button type="button" aria-controls="ac-student-day" aria-pressed="false"><img src="home/academic/thumbs/student-day.webp" width="220" height="140" alt="" loading="lazy"><span>How did lockdown change a student’s day?</span></button>
-          </div>
         </div>
-        <div class="ac-panel" role="tabpanel" id="ac-4" aria-labelledby="ac-tab-4" hidden>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-project-studio" aria-labelledby="ac-project-studio-name">
+      <div class="viewer-head"><h2 id="ac-project-studio-name">Project planning</h2><div class="viewer-actions"><a class="button primary" href="Academic/Project/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel">
           <div class="ac-stage">
             <article class="ac-item" id="ac-railway">
               <button class="ac-pic" type="button" data-view="home/academic/railway.webp" data-kind="image" data-title="A railway from Bhanga to Kuakata" title="Enlarge"><img src="home/academic/railway.webp" alt="Map and station list of the Bhanga to Kuakata railway" loading="lazy" decoding="async"></button>
               <div class="ac-words"><h3>A railway from Bhanga to Kuakata</h3><p>A Development Project Proposal for 214 km of new line, with ten major bridges, past Payra Port.</p><p class="ac-how">Development Project Proposal</p><a class="button" href="Academic/Project/index.html#project-4" aria-label="See the project: A railway from Bhanga to Kuakata">See the project</a></div>
             </article>
-            <article class="ac-item" id="ac-route" hidden>
-              <button class="ac-pic" type="button" data-view="home/academic/route.webp" data-kind="image" data-title="The shortest commuting route, in Python" title="Enlarge"><img src="home/academic/route.webp" alt="A road network and the shortest paths found through it" loading="lazy" decoding="async"></button>
-              <div class="ac-words"><h3>The shortest commuting route, in Python</h3><p>A program that assigns trips to the quickest path through a road network.</p><p class="ac-how">Dijkstra’s algorithm</p><a class="button" href="Academic/Program/index.html" aria-label="See the project: The shortest commuting route, in Python">See the project</a></div>
-            </article>
             <article class="ac-item" id="ac-gantt" hidden>
               <button class="ac-pic" type="button" data-view="home/academic/gantt.webp" data-kind="image" data-title="A proposal for the Turag flood zone" title="Enlarge"><img src="home/academic/gantt.webp" alt="Work schedule of the Turag proposal" loading="lazy" decoding="async"></button>
               <div class="ac-words"><h3>A proposal for the Turag flood zone</h3><p>Technical and financial proposal for saving the flood zone and building a compact township.</p><p class="ac-how">With work and staffing schedules</p><a class="button" href="Academic/Project/index.html#project-3" aria-label="See the project: A proposal for the Turag flood zone">See the project</a></div>
             </article>
-            <article class="ac-item" id="ac-hand-map" hidden>
-              <button class="ac-pic" type="button" data-view="home/academic/hand-map.webp" data-kind="image" data-title="Maps drawn by hand" title="Enlarge"><img src="home/academic/hand-map.webp" alt="Hand-drawn map of road accidents by district in 2017" loading="lazy" decoding="async"></button>
-              <div class="ac-words"><h3>Maps drawn by hand</h3><p>Rice, rainfall and road accidents, drafted with pen and paper.</p><p class="ac-how">Cartography workshop, 2020</p><a class="button" href="Academic/Carto/index.html" aria-label="See the project: Maps drawn by hand">See the project</a></div>
-            </article>
           </div>
           <div class="ac-thumbs" role="group" aria-label="Projects">
             <button type="button" aria-controls="ac-railway" aria-pressed="true"><img src="home/academic/thumbs/railway.webp" width="220" height="140" alt="" loading="lazy"><span>A railway from Bhanga to Kuakata</span></button>
-            <button type="button" aria-controls="ac-route" aria-pressed="false"><img src="home/academic/thumbs/route.webp" width="220" height="140" alt="" loading="lazy"><span>The shortest commuting route, in Python</span></button>
             <button type="button" aria-controls="ac-gantt" aria-pressed="false"><img src="home/academic/thumbs/gantt.webp" width="220" height="140" alt="" loading="lazy"><span>A proposal for the Turag flood zone</span></button>
-            <button type="button" aria-controls="ac-hand-map" aria-pressed="false"><img src="home/academic/thumbs/hand-map.webp" width="220" height="140" alt="" loading="lazy"><span>Maps drawn by hand</span></button>
           </div>
         </div>
         <p class="ac-rest">Also: a <a href="Academic/Project/index.html#project-1">concept note</a> on bringing the Sustainable Development Goals into cities, and <a href="Academic/Project/index.html#project-2">terms of reference</a> for rural infrastructure in the Haor region.</p>
       </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-program-studio" aria-labelledby="ac-program-studio-name">
+      <div class="viewer-head"><h2 id="ac-program-studio-name">Programming</h2><div class="viewer-actions"><a class="button primary" href="Academic/Program/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel is-single">
+          <div class="ac-stage">
+            <article class="ac-item" id="ac-route">
+              <button class="ac-pic" type="button" data-view="home/academic/route.webp" data-kind="image" data-title="The shortest commuting route, in Python" title="Enlarge"><img src="home/academic/route.webp" alt="A road network and the shortest paths found through it" loading="lazy" decoding="async"></button>
+              <div class="ac-words"><h3>The shortest commuting route, in Python</h3><p>A program that assigns trips to the quickest path through a road network.</p><p class="ac-how">Dijkstra’s algorithm</p><a class="button" href="Academic/Program/index.html" aria-label="See the project: The shortest commuting route, in Python">See the project</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="viewer ac-dialog" id="ac-carto-studio" aria-labelledby="ac-carto-studio-name">
+      <div class="viewer-head"><h2 id="ac-carto-studio-name">Cartography</h2><div class="viewer-actions"><a class="button primary" href="Academic/Carto/index.html">Full studio page</a><button class="button" type="button" data-close>Close</button></div></div>
+      <div class="ac-body">
+        <div class="ac-panel is-single">
+          <div class="ac-stage">
+            <article class="ac-item" id="ac-hand-map">
+              <button class="ac-pic" type="button" data-view="home/academic/hand-map.webp" data-kind="image" data-title="Maps drawn by hand" title="Enlarge"><img src="home/academic/hand-map.webp" alt="Hand-drawn map of road accidents by district in 2017" loading="lazy" decoding="async"></button>
+              <div class="ac-words"><h3>Maps drawn by hand</h3><p>Rice, rainfall and road accidents, drafted with pen and paper.</p><p class="ac-how">Cartography workshop, 2020</p><a class="button" href="Academic/Carto/index.html" aria-label="See the project: Maps drawn by hand">See the project</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </dialog>
     </section>
 
     <!-- ============ ABOUT ============ -->

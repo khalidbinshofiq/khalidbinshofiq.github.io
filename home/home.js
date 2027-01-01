@@ -198,27 +198,9 @@
   document.addEventListener("visibilitychange", syncVideos);
   layout(false);
 
-  /* ---------- Academic projects: pick a topic, then a project ---------- */
-  const topics = all(".ac-tabs [role=tab]");
-  function pickTopic(tab, focus){
-    topics.forEach(t => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", on);
-      t.classList.toggle("active", on);
-      t.tabIndex = on ? 0 : -1;
-      $(t.getAttribute("aria-controls")).hidden = !on;
-    });
-    const row = tab.parentElement;
-    row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - 20, behavior: calm ? "auto" : "smooth" });
-    if(focus) tab.focus({ preventScroll: true });
-  }
-  topics.forEach((tab, i) => {
-    tab.addEventListener("click", () => pickTopic(tab));
-    tab.addEventListener("keydown", e => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if(step){ e.preventDefault(); pickTopic(topics[(i + step + topics.length) % topics.length], true); }
-    });
-  });
+  /* ---------- Academic projects: each studio opens in a window ---------- */
+  all(".ac-tile").forEach(tile => tile.addEventListener("click", () => $(tile.dataset.studio).showModal()));
+  all(".ac-dialog").forEach(box => box.addEventListener("click", e => { if(e.target === box || e.target.closest("[data-close]")) box.close(); }));
   all(".ac-thumbs button").forEach(button => button.addEventListener("click", () => {
     for(const b of button.parentElement.children){
       b.setAttribute("aria-pressed", b === button);
